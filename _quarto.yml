@@ -32,11 +32,11 @@ website:
         contents:
           - section: "Basics"
             contents:
-              - seismic-pra/basics/hazard-fragility.qmd
-              - seismic-pra/basics/aleatory-epistemic.qmd
+              - seismic-pra/basics/fragility-curve.qmd
+              - seismic-pra/basics/play-fragility-curves.qmd
           - section: "My research"
             contents:
-              - seismic-pra/my-research/single-fragility.qmd
+              - seismic-pra/my-research/failure-probability-density.qmd
       - section: "Common Cause Failure"
         contents:
           - section: "Basics"
@@ -53,7 +53,7 @@ mre:
   remember: true            # remember the open topic in the browser
   topics:
     "Seismic PRA":
-      note: "How shaking frequency and component fragility combine into an annual failure frequency."
+      note: "How likely a component is to fail at a given level of shaking, and how uncertain that estimate is."
     "Common Cause Failure":
       note: "How one shared cause fails redundant components together, and how parametric models divide a component's failure probability."
 

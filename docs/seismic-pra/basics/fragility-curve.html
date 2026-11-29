@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="keywords" content="Hazard curve, fragility curve, HCLPF">
-<meta name="description" content="The two curves at the start of a seismic PRA, and how they combine into an annual failure frequency.">
+<meta name="keywords" content="Fragility curve, aleatory uncertainty, epistemic uncertainty, mean fragility, HCLPF">
+<meta name="description" content="The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin.">
 
-<title>Seismic Hazard and Fragility – My Research Explained</title>
+<title>Seismic Fragility Curve – My Research Explained</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,7 +57,7 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../seismic-pra/basics/aleatory-epistemic.html" rel="next">
+<link href="../../seismic-pra/basics/play-fragility-curves.html" rel="next">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -104,8 +104,8 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
-<script>window.MRE_CONFIG = {"accordion":true,"remember":true,"topics":{"Common Cause Failure":{"note":"How one shared cause fails redundant components together, and how parametric models divide a component’s failure probability."},"Seismic PRA":{"note":"How shaking frequency and component fragility combine into an annual failure frequency."}}};</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","articleSection":["Seismic PRA","Basics"],"description":"The two curves at the start of a seismic PRA, and how they combine into an annual failure frequency.","headline":"Seismic Hazard and Fragility","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"My Research Explained","url":"https://pra.kanagawa.jp/"},"keywords":["Hazard curve","fragility curve","HCLPF"],"mainEntityOfPage":"https://pra.kanagawa.jp/seismic-pra/basics/hazard-fragility.html","url":"https://pra.kanagawa.jp/seismic-pra/basics/hazard-fragility.html"}</script>
+<script>window.MRE_CONFIG = {"accordion":true,"remember":true,"topics":{"Common Cause Failure":{"note":"How one shared cause fails redundant components together, and how parametric models divide a component’s failure probability."},"Seismic PRA":{"note":"How likely a component is to fail at a given level of shaking, and how uncertain that estimate is."}}};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","articleSection":["Seismic PRA","Basics"],"description":"The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin.","headline":"Seismic Fragility Curve","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"My Research Explained","url":"https://pra.kanagawa.jp/"},"keywords":["Fragility curve","aleatory uncertainty","epistemic uncertainty","mean fragility","HCLPF"],"mainEntityOfPage":"https://pra.kanagawa.jp/seismic-pra/basics/fragility-curve.html","url":"https://pra.kanagawa.jp/seismic-pra/basics/fragility-curve.html"}</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -138,17 +138,19 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/mre/mre.css">
-<meta property="og:title" content="Seismic Hazard and Fragility – My Research Explained">
-<meta property="og:description" content="The two curves at the start of a seismic PRA, and how they combine into an annual failure frequency.">
-<meta property="og:image" content="https://pra.kanagawa.jp/assets/og-image.png">
+<meta property="og:title" content="Seismic Fragility Curve – My Research Explained">
+<meta property="og:description" content="The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin.">
+<meta property="og:image" content="https://pra.kanagawa.jp/seismic-pra/basics/fragility-curve_files/figure-html/fig-family-output-1.png">
 <meta property="og:site_name" content="My Research Explained">
-<meta property="og:image:height" content="630">
-<meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Seismic Hazard and Fragility – My Research Explained">
-<meta name="twitter:description" content="The two curves at the start of a seismic PRA, and how they combine into an annual failure frequency.">
-<meta name="twitter:image" content="https://pra.kanagawa.jp/assets/og-image.png">
+<meta property="og:image:alt" content="Four fragility curves against peak ground acceleration on a log axis from 100 to 4000 Gal. The median and mean curves cross 0.5 at 980 Gal; the 95 percent and 5 percent confidence curves cross 0.5 at 551 and 1743 Gal.">
+<meta property="og:image:height" content="671">
+<meta property="og:image:width" content="1212">
+<meta name="twitter:title" content="Seismic Fragility Curve – My Research Explained">
+<meta name="twitter:description" content="The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin.">
+<meta name="twitter:image" content="https://pra.kanagawa.jp/seismic-pra/basics/fragility-curve_files/figure-html/fig-family-output-1.png">
+<meta name="twitter:image:alt" content="Four fragility curves against peak ground acceleration on a log axis from 100 to 4000 Gal. The median and mean curves cross 0.5 at 980 Gal; the 95 percent and 5 percent confidence curves cross 0.5 at 551 and 1743 Gal.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://pra.kanagawa.jp/seismic-pra/basics/hazard-fragility.html">
+<link rel="canonical" href="https://pra.kanagawa.jp/seismic-pra/basics/fragility-curve.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -359,7 +361,7 @@ window.Quarto = {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Seismic Hazard and Fragility</h1>
+          <h1 class="quarto-secondary-nav-title">Seismic Fragility Curve</h1>
         </a>     
     </div>
   </nav>
@@ -387,14 +389,14 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/basics/hazard-fragility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Seismic Hazard and Fragility</span></a>
+  <a href="../../seismic-pra/basics/fragility-curve.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Seismic Fragility Curve</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/basics/aleatory-epistemic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aleatory and Epistemic Uncertainty</span></a>
+  <a href="../../seismic-pra/basics/play-fragility-curves.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Play with Fragility Curves</span></a>
   </div>
 </li>
       </ul>
@@ -407,8 +409,8 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/my-research/single-fragility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Deriving the Fragility Curve of a Single Component</span></a>
+  <a href="../../seismic-pra/my-research/failure-probability-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability Density of the Failure Probability</span></a>
   </div>
 </li>
       </ul>
@@ -453,9 +455,10 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#how-often-the-seismic-hazard-curve" id="toc-how-often-the-seismic-hazard-curve" class="nav-link active" data-scroll-target="#how-often-the-seismic-hazard-curve">How often: the seismic hazard curve</a></li>
-  <li><a href="#how-fragile-the-fragility-curve" id="toc-how-fragile-the-fragility-curve" class="nav-link" data-scroll-target="#how-fragile-the-fragility-curve">How fragile: the fragility curve</a></li>
-  <li><a href="#combining-the-two" id="toc-combining-the-two" class="nav-link" data-scroll-target="#combining-the-two">Combining the two</a></li>
+  <li><a href="#the-fragility-curve" id="toc-the-fragility-curve" class="nav-link active" data-scroll-target="#the-fragility-curve">The fragility curve</a></li>
+  <li><a href="#two-kinds-of-uncertainty" id="toc-two-kinds-of-uncertainty" class="nav-link" data-scroll-target="#two-kinds-of-uncertainty">Two kinds of uncertainty</a></li>
+  <li><a href="#a-family-of-fragility-curves" id="toc-a-family-of-fragility-curves" class="nav-link" data-scroll-target="#a-family-of-fragility-curves">A family of fragility curves</a></li>
+  <li><a href="#mean-fragility" id="toc-mean-fragility" class="nav-link" data-scroll-target="#mean-fragility">Mean fragility</a></li>
   <li><a href="#a-measure-of-margin-hclpf" id="toc-a-measure-of-margin-hclpf" class="nav-link" data-scroll-target="#a-measure-of-margin-hclpf">A measure of margin: HCLPF</a></li>
   </ul>
 </nav>
@@ -466,7 +469,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Seismic Hazard and Fragility</h1>
+<h1 class="title d-none d-lg-block">Seismic Fragility Curve</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Seismic PRA</div>
     <div class="quarto-category">Basics</div>
@@ -475,23 +478,27 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    The two curves at the start of a seismic PRA, and how they combine into an annual failure frequency.
+    The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin.
   </div>
 </div>
 
 <div class="quarto-title-meta">
           <div>
     <div class="quarto-title-meta-heading">Keywords</div>
-    <div class="quarto-title-meta-contents"><p>Hazard curve, fragility curve, HCLPF</p></div>
+    <div class="quarto-title-meta-contents"><p>Fragility curve, aleatory uncertainty, epistemic uncertainty, mean fragility, HCLPF</p></div>
   </div>
   </div>
 
 </header>
 
 
-<section id="how-often-the-seismic-hazard-curve" class="level2">
-<h2 class="anchored" data-anchor-id="how-often-the-seismic-hazard-curve">How often: the seismic hazard curve</h2>
-<p>The seismic hazard curve <span class="math inline">\(H(a)\)</span> gives the mean number of times per year that the peak ground acceleration (PGA) at a site exceeds <span class="math inline">\(a\)</span>. Its unit is per year. For example, <span class="math inline">\(H(a) = 10^{-4}\)</span> /yr means that shaking stronger than <span class="math inline">\(a\)</span> occurs on average once every 10,000 years.</p>
+<section id="the-fragility-curve" class="level2">
+<h2 class="anchored" data-anchor-id="the-fragility-curve">The fragility curve</h2>
+<p>A fragility curve gives the conditional probability that a component fails when the peak ground acceleration (PGA) at its site is <span class="math inline">\(a\)</span>. If the component capacity <span class="math inline">\(R\)</span> is lognormally distributed, the curve is <span class="citation" data-cites="kennedy1984">(<a href="#ref-kennedy1984" role="doc-biblioref">Kennedy and Ravindra 1984</a>)</span></p>
+<p><span class="math display">\[
+P_f(a) = \Pr[R \leq a] = \Phi\!\left(\frac{\ln(a/A_m)}{\beta}\right)
+\]</span></p>
+<p>where <span class="math inline">\(A_m\)</span> is the median capacity, <span class="math inline">\(\beta\)</span> is the logarithmic standard deviation, and <span class="math inline">\(\Phi\)</span> is the standard normal CDF. At <span class="math inline">\(a = A_m\)</span> the failure probability is exactly 0.5.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -506,25 +513,60 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="how-fragile-the-fragility-curve" class="level2">
-<h2 class="anchored" data-anchor-id="how-fragile-the-fragility-curve">How fragile: the fragility curve</h2>
-<p>A fragility curve gives the conditional probability that a component fails when it experiences shaking of strength <span class="math inline">\(a\)</span>. If the component capacity <span class="math inline">\(R\)</span> is lognormally distributed, the curve is <span class="citation" data-cites="kennedy1984">(<a href="#ref-kennedy1984" role="doc-biblioref">Kennedy and Ravindra 1984</a>)</span></p>
-<p><span class="math display">\[
-P_f(a) = \Pr[R \leq a] = \Phi\!\left(\frac{\ln(a/A_m)}{\beta}\right)
-\]</span></p>
-<p>where <span class="math inline">\(A_m\)</span> is the median capacity, <span class="math inline">\(\beta\)</span> is the logarithmic standard deviation, and <span class="math inline">\(\Phi\)</span> is the standard normal CDF. At <span class="math inline">\(a = A_m\)</span> the failure probability is exactly 0.5.</p>
+<section id="two-kinds-of-uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="two-kinds-of-uncertainty">Two kinds of uncertainty</h2>
+<p>Seismic PRA separates the spread in component capacity into two kinds.</p>
+<ul>
+<li><strong>Aleatory uncertainty <span class="math inline">\(\beta_R\)</span></strong> is inherent randomness. Even for the same level of shaking, the outcome varies with the frequency content of the ground motion and the response of the structure. More data does not reduce it.</li>
+<li><strong>Epistemic uncertainty <span class="math inline">\(\beta_U\)</span></strong> is lack of knowledge about the median capacity <span class="math inline">\(A_m\)</span>. Further testing and analysis can reduce it.</li>
+</ul>
 </section>
-<section id="combining-the-two" class="level2">
-<h2 class="anchored" data-anchor-id="combining-the-two">Combining the two</h2>
-<p>Weighting the failure probability at each level of shaking by how often that shaking occurs, and summing, gives the annual failure frequency <span class="math inline">\(\nu\)</span>.</p>
+<section id="a-family-of-fragility-curves" class="level2">
+<h2 class="anchored" data-anchor-id="a-family-of-fragility-curves">A family of fragility curves</h2>
+<p>Treating <span class="math inline">\(\beta_U\)</span> as uncertainty in the estimated median turns the single fragility curve into a family of curves, one for each confidence level <span class="math inline">\(Q\)</span>.</p>
 <p><span class="math display">\[
-\nu = \int_0^{\infty} P_f(a)\,\left|\frac{\mathrm{d}H(a)}{\mathrm{d}a}\right|\,\mathrm{d}a
+f_Q(a) = \Phi\!\left(\frac{\ln(a/A_m) + \beta_U\,\Phi^{-1}(Q)}{\beta_R}\right)
 \]</span></p>
-<p>A real assessment repeats this calculation for each accident sequence, which describes the combinations of failed components that lead to core damage.</p>
+<p>The 95% confidence curve is the upper curve: with 95% confidence, the failure probability is no higher than this. At each PGA the confidence curves are quantiles of the probability density of the failure probability, derived in <a href="../../seismic-pra/my-research/failure-probability-density.html">Probability Density of the Failure Probability</a>. The circle in <a href="#fig-family" class="quarto-xref">Figure&nbsp;1</a> marks the HCLPF point, described in the last section. <a href="../../seismic-pra/basics/play-fragility-curves.html">Play with Fragility Curves</a> lets you change <span class="math inline">\(A_m\)</span>, <span class="math inline">\(\beta_R\)</span> and <span class="math inline">\(\beta_U\)</span> and see the curves move.</p>
+<div id="cell-fig-family" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-family" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four fragility curves against peak ground acceleration on a log axis from 100 to 4000 Gal. The median and mean curves cross 0.5 at 980 Gal; the 95 percent and 5 percent confidence curves cross 0.5 at 551 and 1743 Gal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-family-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="fragility-curve_files/figure-html/fig-family-output-1.png" alt="Four fragility curves against peak ground acceleration on a log axis from 100 to 4000 Gal. The median and mean curves cross 0.5 at 980 Gal; the 95 percent and 5 percent confidence curves cross 0.5 at 551 and 1743 Gal." width="606" height="336" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-family-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Family of fragility curves (<span class="math inline">\(A_m\)</span> = 980 Gal, <span class="math inline">\(\beta_R\)</span> = 0.30, <span class="math inline">\(\beta_U\)</span> = 0.35). The dashed lines are the 5% and 95% confidence curves. The circle is the point on the 95% curve where the failure probability is 5% (HCLPF ≈ 336 Gal).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="mean-fragility" class="level2">
+<h2 class="anchored" data-anchor-id="mean-fragility">Mean fragility</h2>
+<p>Averaging the family over <span class="math inline">\(Q\)</span> gives a single mean fragility curve.</p>
+<p><span class="math display">\[
+\bar f(a) = \Phi\!\left(\frac{\ln(a/A_m)}{\beta_C}\right),\qquad \beta_C = \sqrt{\beta_R^2 + \beta_U^2}
+\]</span></p>
+<p>The mean curve is flatter than the median curve, so it gives higher failure probabilities at low accelerations. At <span class="math inline">\(a = 500\)</span> Gal, for example, the median curve gives 1.2% and the mean curve gives 7.2%.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The split is a modelling choice
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Whether a given uncertainty counts as aleatory or epistemic is partly a modelling choice. If <span class="math inline">\(\beta_C\)</span> stays the same, the mean fragility does not change, but the spread between the confidence curves does.</p>
+</div>
+</div>
 </section>
 <section id="a-measure-of-margin-hclpf" class="level2">
 <h2 class="anchored" data-anchor-id="a-measure-of-margin-hclpf">A measure of margin: HCLPF</h2>
-<p>The median alone does not show how much margin a component has, so the HCLPF (High Confidence of Low Probability of Failure) capacity is widely used. It is the acceleration at which there is 95% confidence that the failure probability is at most 5%, and it is approximated by the expression below. <span class="math inline">\(\beta_R\)</span> and <span class="math inline">\(\beta_U\)</span> are explained in the <a href="../../seismic-pra/basics/aleatory-epistemic.html">next article</a>.</p>
+<p>The median alone does not show how much margin a component has, so the HCLPF (High Confidence of Low Probability of Failure) capacity is widely used. It is the acceleration at which there is 95% confidence that the failure probability is at most 5%, and it is approximated by the expression below.</p>
 <p><span class="math display">\[
 a_{\mathrm{HCLPF}} \approx A_m \exp\{-1.645\,(\beta_R + \beta_U)\}
 \]</span></p>
@@ -1146,8 +1188,8 @@ Kennedy, R. P., and M. K. Ravindra. 1984. <span>“Seismic Fragilities for Nucle
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../seismic-pra/basics/aleatory-epistemic.html" class="pagination-link" aria-label="Aleatory and Epistemic Uncertainty">
-        <span class="nav-page-text">Aleatory and Epistemic Uncertainty</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../seismic-pra/basics/play-fragility-curves.html" class="pagination-link" aria-label="Play with Fragility Curves">
+        <span class="nav-page-text">Play with Fragility Curves</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

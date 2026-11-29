@@ -43,7 +43,7 @@ Homebrew がない場合は https://quarto.org/docs/get-started/ から macOS �
 
 ### 2. Python の環境を作る（初回のみ）
 
-`aleatory-epistemic.qmd` の図は Python（matplotlib）で描いています。Python の環境は [uv](https://docs.astral.sh/uv/) で管理します。uv が無い場合は先に入れます。
+`seismic-pra/basics/fragility-curve.qmd` の図は Python（matplotlib）で描いています。Python の環境は [uv](https://docs.astral.sh/uv/) で管理します。uv が無い場合は先に入れます。
 
 ```bash
 brew install uv
@@ -171,7 +171,7 @@ mre:
   remember: true       # 開いていたパネルをブラウザに記憶
   topics:
     "Seismic PRA":
-      note: "How shaking frequency and component fragility combine into an annual failure frequency."
+      note: "How likely a component is to fail at a given level of shaking, and how uncertain that estimate is."
     "Joint Failure Probability":
       note: "..."
 ```

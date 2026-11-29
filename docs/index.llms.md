@@ -4,7 +4,7 @@ An introduction to the results of my research to date. The aim is to use AI to e
 
 ## Topics
 
-- [Seismic PRA](seismic-pra/basics/hazard-fragility.llms.md)
+- [Seismic PRA](seismic-pra/basics/fragility-curve.llms.md)
 - [Common Cause Failure](common-cause-failure/basics/play-ccf-models.llms.md)
 
 ## How to read this site

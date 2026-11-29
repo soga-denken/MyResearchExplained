@@ -1,11 +1,25 @@
 ---
-title: "Aleatory and Epistemic Uncertainty"
-description: "Splitting fragility uncertainty into two kinds lets us state a failure probability and how far that probability can be trusted."
+title: "Seismic Fragility Curve"
+description: "The probability that a component fails at a given level of shaking, the two kinds of uncertainty behind it, and the HCLPF capacity that sums up its margin."
 categories: [Seismic PRA, Basics]
 article-type: Primer
-reading-time: About 7 min
-keywords: [Aleatory uncertainty, epistemic uncertainty, confidence, mean fragility]
+reading-time: About 9 min
+keywords: [Fragility curve, aleatory uncertainty, epistemic uncertainty, mean fragility, HCLPF]
 ---
+
+## The fragility curve
+
+A fragility curve gives the conditional probability that a component fails when the peak ground acceleration (PGA) at its site is $a$. If the component capacity $R$ is lognormally distributed, the curve is [@kennedy1984]
+
+$$
+P_f(a) = \Pr[R \leq a] = \Phi\!\left(\frac{\ln(a/A_m)}{\beta}\right)
+$$
+
+where $A_m$ is the median capacity, $\beta$ is the logarithmic standard deviation, and $\Phi$ is the standard normal CDF. At $a = A_m$ the failure probability is exactly 0.5.
+
+::: {.callout-note title="Gal"}
+A unit of acceleration: 1 Gal = 1 cm/s². Gravitational acceleration is about 980 Gal.
+:::
 
 ## Two kinds of uncertainty
 
@@ -22,7 +36,7 @@ $$
 f_Q(a) = \Phi\!\left(\frac{\ln(a/A_m) + \beta_U\,\Phi^{-1}(Q)}{\beta_R}\right)
 $$
 
-The 95% confidence curve is the upper curve: with 95% confidence, the failure probability is no higher than this. The circle in @fig-family marks the HCLPF point from the previous article.
+The 95% confidence curve is the upper curve: with 95% confidence, the failure probability is no higher than this. At each PGA the confidence curves are quantiles of the probability density of the failure probability, derived in [Probability Density of the Failure Probability](../my-research/failure-probability-density.qmd). The circle in @fig-family marks the HCLPF point, described in the last section. [Play with Fragility Curves](play-fragility-curves.qmd) lets you change $A_m$, $\beta_R$ and $\beta_U$ and see the curves move.
 
 ```{python}
 #| label: fig-family
@@ -92,3 +106,21 @@ The mean curve is flatter than the median curve, so it gives higher failure prob
 ::: {.callout-tip title="The split is a modelling choice"}
 Whether a given uncertainty counts as aleatory or epistemic is partly a modelling choice. If $\beta_C$ stays the same, the mean fragility does not change, but the spread between the confidence curves does.
 :::
+
+## A measure of margin: HCLPF
+
+The median alone does not show how much margin a component has, so the HCLPF (High Confidence of Low Probability of Failure) capacity is widely used. It is the acceleration at which there is 95% confidence that the failure probability is at most 5%, and it is approximated by the expression below.
+
+$$
+a_{\mathrm{HCLPF}} \approx A_m \exp\{-1.645\,(\beta_R + \beta_U)\}
+$$
+
+| Component        | $A_m$ [Gal] | $\beta_R$ | $\beta_U$ | $\beta_C$ | HCLPF [Gal] |
+|:-----------------|-----------:|-----:|-----:|------:|------------:|
+| Pump             |        980 | 0.30 | 0.35 | 0.461 |         336 |
+| Electrical panel |      1,250 | 0.25 | 0.45 | 0.515 |         395 |
+| Piping           |      1,600 | 0.28 | 0.32 | 0.425 |         596 |
+
+: Example component parameters and HCLPF {#tbl-params}
+
+The electrical panel's median is about 1.3 times the pump's, but its larger $\beta_R + \beta_U$ shrinks the HCLPF ratio to about 1.2.

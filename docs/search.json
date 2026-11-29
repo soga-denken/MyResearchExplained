@@ -1,106 +1,132 @@
 [
   {
-    "objectID": "seismic-pra/my-research/single-fragility.html",
-    "href": "seismic-pra/my-research/single-fragility.html",
-    "title": "Deriving the Fragility Curve of a Single Component",
+    "objectID": "seismic-pra/my-research/failure-probability-density.html",
+    "href": "seismic-pra/my-research/failure-probability-density.html",
+    "title": "Probability Density of the Failure Probability",
     "section": "",
-    "text": "Under the lognormal model, a component’s fragility curve is fixed by three numbers: the median capacity \\(A_m\\), the aleatory uncertainty \\(\\beta_R\\) and the epistemic uncertainty \\(\\beta_U\\). Deriving the curve means estimating these three numbers from the component’s design, response analysis and test data.",
+    "text": "TipTL;DR\n\n\n\n\nThe probability density of the failure probability follows from the transformation of a random variable.\nIts shape changes with the parameters: unimodal, or bimodal with a peak at each end.\nThe relation between \\(\\beta_U\\) and \\(\\beta_R\\) decides the shape: unimodal when \\(\\beta_U &lt; \\beta_R\\), bimodal when \\(\\beta_U &gt; \\beta_R\\).\nThis page follows Soga et al. (2023), which treats the fragility curve as the transformation of a random variable: the epistemic factor of the capacity is transformed into the failure probability, and the change-of-variables formula gives the probability density of that failure probability.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "My research",
-      "Deriving the Fragility Curve of a Single Component"
+      "Probability Density of the Failure Probability"
     ]
   },
   {
-    "objectID": "seismic-pra/my-research/single-fragility.html#three-numbers-to-estimate",
-    "href": "seismic-pra/my-research/single-fragility.html#three-numbers-to-estimate",
-    "title": "Deriving the Fragility Curve of a Single Component",
-    "section": "",
-    "text": "Under the lognormal model, a component’s fragility curve is fixed by three numbers: the median capacity \\(A_m\\), the aleatory uncertainty \\(\\beta_R\\) and the epistemic uncertainty \\(\\beta_U\\). Deriving the curve means estimating these three numbers from the component’s design, response analysis and test data.",
+    "objectID": "seismic-pra/my-research/failure-probability-density.html#the-damage-condition",
+    "href": "seismic-pra/my-research/failure-probability-density.html#the-damage-condition",
+    "title": "Probability Density of the Failure Probability",
+    "section": "The damage condition",
+    "text": "The damage condition\nThe capacity of a component is its median capacity \\(A_m\\) times two lognormal factors, and the component is damaged when the PGA \\(A\\) exceeds it (Kennedy and Ravindra 1984):\n\\[\nA &gt; A_m\\,\\varepsilon_U\\,\\varepsilon_R\n\\]\n\n\\(\\varepsilon_R\\) is the aleatory factor, with \\(\\ln\\varepsilon_R \\sim N(0, \\beta_R^2)\\).\n\\(\\varepsilon_U\\) is the epistemic factor, the error in the estimated median, with \\(\\ln\\varepsilon_U \\sim N(0, \\beta_U^2)\\).\n\nBoth factors have median 1 and are independent. (\\(A\\) here is the PGA, written \\(a\\) on the other pages.)",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "My research",
-      "Deriving the Fragility Curve of a Single Component"
+      "Probability Density of the Failure Probability"
     ]
   },
   {
-    "objectID": "seismic-pra/my-research/single-fragility.html#median-capacity-from-safety-factors",
-    "href": "seismic-pra/my-research/single-fragility.html#median-capacity-from-safety-factors",
-    "title": "Deriving the Fragility Curve of a Single Component",
-    "section": "Median capacity from safety factors",
-    "text": "Median capacity from safety factors\nThe median capacity is written as the ground-motion level used in the design or response analysis, \\(a_{\\mathrm{ref}}\\), multiplied by a median safety factor \\(F\\) (Kennedy and Ravindra 1984).\n\\[\nA_m = F\\,a_{\\mathrm{ref}},\\qquad F = F_C\\,F_{RS}\n\\]\nThe capacity factor \\(F_C\\) is the ratio of the component’s median strength to the demand in the design analysis. The response factor \\(F_{RS}\\) is the ratio of the design response to the median realistic response. Each is a product of sub-factors for strength, inelastic energy absorption, spectral shape, damping, modelling and soil–structure interaction:\n\\[\nF_C = F_S\\,F_\\mu,\\qquad F_{RS} = F_{SA}\\,F_\\delta\\,F_M\\,F_{SSI}\n\\]",
+    "objectID": "seismic-pra/my-research/failure-probability-density.html#fixing-the-epistemic-factor",
+    "href": "seismic-pra/my-research/failure-probability-density.html#fixing-the-epistemic-factor",
+    "title": "Probability Density of the Failure Probability",
+    "section": "Fixing the epistemic factor",
+    "text": "Fixing the epistemic factor\nSuppose \\(\\varepsilon_U\\) were known. Dividing by \\(A_m\\,\\varepsilon_U\\) and taking logarithms turns the damage condition into\n\\[\n\\ln X &gt; \\ln\\varepsilon_R,\\qquad X = \\frac{A}{A_m\\,\\varepsilon_U}\n\\]\nBecause \\(\\ln\\varepsilon_R\\) is normal with mean 0 and standard deviation \\(\\beta_R\\), the probability of damage is a normal CDF, which is written with the error function \\(\\operatorname{erf}(x) = \\frac{2}{\\sqrt{\\pi}}\\int_0^x e^{-t^2}\\,\\mathrm{d}t\\):\n\\[\np = \\Pr[\\ln\\varepsilon_R &lt; \\ln X \\mid \\varepsilon_U]\n  = \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\ln\\{A/(A_m\\,\\varepsilon_U)\\}}{\\sqrt{2}\\,\\beta_R}\\right)\\right]\n\\]\nFor a fixed \\(\\varepsilon_U\\) this is one fragility curve; the other pages write it with the standard normal CDF \\(\\Phi(x) = \\frac{1}{2}\\left[1 + \\operatorname{erf}(x/\\sqrt{2})\\right]\\). But \\(\\varepsilon_U\\) is not known: it is a random variable, so at a given \\(A\\) the failure probability is a random variable \\(P\\) as well. Its probability density is what this page derives.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "My research",
-      "Deriving the Fragility Curve of a Single Component"
+      "Probability Density of the Failure Probability"
     ]
   },
   {
-    "objectID": "seismic-pra/my-research/single-fragility.html#combining-the-variabilities",
-    "href": "seismic-pra/my-research/single-fragility.html#combining-the-variabilities",
-    "title": "Deriving the Fragility Curve of a Single Component",
-    "section": "Combining the variabilities",
-    "text": "Combining the variabilities\nEach sub-factor is treated as lognormal with its own \\(\\beta_{R,i}\\) and \\(\\beta_{U,i}\\). A product of independent lognormal variables is lognormal, and the variances of the logarithms add, so\n\\[\n\\beta_R = \\sqrt{\\sum_i \\beta_{R,i}^2},\\qquad \\beta_U = \\sqrt{\\sum_i \\beta_{U,i}^2}\n\\]\n\n\n\nTable 1: Illustrative breakdown of the safety factor (\\(a_\\mathrm{ref}\\) = 300 Gal)\n\n\n\n\n\n\n\n\n\n\n\n\nSub-factor\nSymbol\nMedian\n\\(\\beta_{R,i}\\)\n\\(\\beta_{U,i}\\)\n\n\n\n\nStrength\n\\(F_S\\)\n1.80\n0.00\n0.20\n\n\nInelastic energy absorption\n\\(F_\\mu\\)\n1.35\n0.15\n0.15\n\n\nSpectral shape\n\\(F_{SA}\\)\n1.15\n0.22\n0.12\n\n\nDamping\n\\(F_\\delta\\)\n1.05\n0.05\n0.10\n\n\nModelling\n\\(F_M\\)\n1.00\n0.00\n0.15\n\n\nSoil–structure interaction\n\\(F_{SSI}\\)\n1.11\n0.12\n0.12\n\n\nCombined\n\\(F\\)\n3.26\n0.30\n0.35\n\n\n\n\n\n\nWith these values, \\(A_m = 300 \\times 3.26 \\approx 977\\) Gal, \\(\\beta_R \\approx 0.30\\) and \\(\\beta_U \\approx 0.35\\), close to the pump in Table 1 of Seismic Hazard and Fragility.\n\n\n\n\n\n\nNoteAssumptions\n\n\n\nCombining by root-sum-of-squares assumes the sub-factors are independent. Whether each source of variability counts as aleatory or epistemic is decided factor by factor.",
+    "objectID": "seismic-pra/my-research/failure-probability-density.html#changing-variables",
+    "href": "seismic-pra/my-research/failure-probability-density.html#changing-variables",
+    "title": "Probability Density of the Failure Probability",
+    "section": "Changing variables",
+    "text": "Changing variables\nRead the expression for \\(p\\) as a transformation \\(P = g(\\varepsilon_U)\\) of the random variable \\(\\varepsilon_U\\):\n\\[\ng(e) = \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\ln(A/A_m) - \\ln e}{\\sqrt{2}\\,\\beta_R}\\right)\\right]\n\\]\nAs \\(e\\) runs from 0 to \\(\\infty\\), \\(g(e)\\) falls strictly from 1 to 0, so \\(g\\) is one-to-one. Solving \\(p = g(e)\\) for \\(e\\) with the inverse error function \\(\\operatorname{erf}^{-1}\\),\n\\[\n\\frac{\\ln(A/A_m) - \\ln e}{\\sqrt{2}\\,\\beta_R} = \\operatorname{erf}^{-1}(2p - 1)\n\\]\nso the inverse transformation is\n\\[\ng^{-1}(p) = \\frac{A}{A_m}\\exp\\!\\left(-\\sqrt{2}\\,\\beta_R\\,w\\right),\\qquad w = \\operatorname{erf}^{-1}(2p - 1)\n\\]\nFor a one-to-one transformation, the density of \\(P\\) is the density of \\(\\varepsilon_U\\) at \\(g^{-1}(p)\\) times the absolute value of the derivative of the inverse:\n\\[\nf_P(p) = f_{\\varepsilon_U}\\!\\left(g^{-1}(p)\\right)\\left|\\frac{\\mathrm{d}g^{-1}(p)}{\\mathrm{d}p}\\right|\n\\]\nThe first piece is the lognormal density of \\(\\varepsilon_U\\):\n\\[\nf_{\\varepsilon_U}(e) = \\frac{1}{e\\,\\beta_U\\sqrt{2\\pi}}\\exp\\!\\left\\{-\\frac{(\\ln e)^2}{2\\beta_U^2}\\right\\}\n\\]\nFor the second, differentiating \\(\\operatorname{erf}\\!\\left(\\operatorname{erf}^{-1}(y)\\right) = y\\) with \\(\\mathrm{d}\\operatorname{erf}(x)/\\mathrm{d}x = \\frac{2}{\\sqrt{\\pi}}e^{-x^2}\\) gives the derivative of the inverse error function,\n\\[\n\\frac{\\mathrm{d}\\operatorname{erf}^{-1}(y)}{\\mathrm{d}y} = \\frac{\\sqrt{\\pi}}{2}\\exp\\!\\left\\{\\left[\\operatorname{erf}^{-1}(y)\\right]^2\\right\\},\n\\qquad\\text{so}\\qquad \\frac{\\mathrm{d}w}{\\mathrm{d}p} = \\sqrt{\\pi}\\,e^{w^2}\n\\]\nand therefore\n\\[\n\\frac{\\mathrm{d}g^{-1}(p)}{\\mathrm{d}p} = -\\sqrt{2}\\,\\beta_R\\,g^{-1}(p)\\,\\frac{\\mathrm{d}w}{\\mathrm{d}p} = -\\sqrt{2\\pi}\\,\\beta_R\\,e^{w^2}\\,g^{-1}(p)\n\\]\nIn the product, \\(g^{-1}(p)\\) and \\(\\sqrt{2\\pi}\\) cancel. With \\(\\ln g^{-1}(p) = \\ln(A/A_m) - \\sqrt{2}\\,\\beta_R\\,w\\), this leaves\n\\[\nf_P(p) = \\frac{\\beta_R}{\\beta_U}\\exp\\!\\left\\{w^2 - \\frac{\\left(\\ln(A/A_m) - \\sqrt{2}\\,\\beta_R\\,w\\right)^2}{2\\beta_U^2}\\right\\},\n\\qquad w = \\operatorname{erf}^{-1}(2p - 1),\\quad 0 &lt; p &lt; 1\n\\]\nPut another way, \\(\\sqrt{2}\\operatorname{erf}^{-1}(2P - 1) = \\{\\ln(A/A_m) - \\ln\\varepsilon_U\\}/\\beta_R\\) is normal with mean \\(\\ln(A/A_m)/\\beta_R\\) and standard deviation \\(\\beta_U/\\beta_R\\). Since \\(\\sqrt{2}\\operatorname{erf}^{-1}(2p - 1)\\) is the probit \\(\\Phi^{-1}(p)\\), \\(P\\) is said to follow a probit-normal distribution.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "My research",
-      "Deriving the Fragility Curve of a Single Component"
+      "Probability Density of the Failure Probability"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/aleatory-epistemic.html",
-    "href": "seismic-pra/basics/aleatory-epistemic.html",
-    "title": "Aleatory and Epistemic Uncertainty",
+    "objectID": "seismic-pra/my-research/failure-probability-density.html#checks",
+    "href": "seismic-pra/my-research/failure-probability-density.html#checks",
+    "title": "Probability Density of the Failure Probability",
+    "section": "Checks",
+    "text": "Checks\nThe quantiles are the confidence curves. Because \\(g\\) is decreasing, \\(P \\le y\\) exactly when \\(\\varepsilon_U \\ge g^{-1}(y)\\), that is when \\(\\ln\\varepsilon_U \\ge \\ln(A/A_m) - \\sqrt{2}\\,\\beta_R\\operatorname{erf}^{-1}(2y - 1)\\). So\n\\[\n\\Pr[P \\le y] = \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\sqrt{2}\\,\\beta_R\\operatorname{erf}^{-1}(2y - 1) - \\ln(A/A_m)}{\\sqrt{2}\\,\\beta_U}\\right)\\right]\n\\]\nSetting this equal to \\(Q\\), applying \\(\\operatorname{erf}^{-1}\\) to both sides and solving for \\(y\\) gives\n\\[\ny = \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\ln(A/A_m) + \\sqrt{2}\\,\\beta_U\\operatorname{erf}^{-1}(2Q - 1)}{\\sqrt{2}\\,\\beta_R}\\right)\\right] = f_Q(A)\n\\]\nwhich is the confidence-\\(Q\\) fragility curve \\(f_Q(A) = \\Phi\\!\\left(\\{\\ln(A/A_m) + \\beta_U\\,\\Phi^{-1}(Q)\\}/\\beta_R\\right)\\) of Seismic Fragility Curve, written with the error function. The family of fragility curves is therefore the quantiles of \\(f_P\\), joined across PGAs.\nThe mean is the mean fragility. Write \\(P = \\Phi(\\mu + \\sigma Z)\\) with \\(Z = -\\ln\\varepsilon_U/\\beta_U\\) standard normal, \\(\\mu = \\ln(A/A_m)/\\beta_R\\) and \\(\\sigma = \\beta_U/\\beta_R\\). Then \\(\\mathrm{E}[\\Phi(\\mu + \\sigma Z)] = \\Phi\\!\\left(\\mu/\\sqrt{1+\\sigma^2}\\right)\\): write \\(\\Phi(\\mu + \\sigma Z)\\) as \\(\\Pr[Z' \\le \\mu + \\sigma Z]\\) for an independent standard normal \\(Z'\\), and note that \\(Z' - \\sigma Z\\) is normal with variance \\(1 + \\sigma^2\\). So\n\\[\n\\mathrm{E}[P] = \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\ln(A/A_m)}{\\sqrt{2}\\sqrt{\\beta_R^2 + \\beta_U^2}}\\right)\\right]\n= \\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\frac{\\ln(A/A_m)}{\\sqrt{2}\\,\\beta_C}\\right)\\right]\n\\]\nthe mean fragility curve.\nWithout epistemic uncertainty. As \\(\\beta_U \\to 0\\), the density collapses onto the single value \\(\\frac{1}{2}\\left[1 + \\operatorname{erf}\\!\\left(\\ln(A/A_m)/(\\sqrt{2}\\,\\beta_R)\\right)\\right]\\), the median fragility curve.",
+    "crumbs": [
+      "Home",
+      "Seismic PRA",
+      "My research",
+      "Probability Density of the Failure Probability"
+    ]
+  },
+  {
+    "objectID": "seismic-pra/my-research/failure-probability-density.html#the-shape-of-the-density",
+    "href": "seismic-pra/my-research/failure-probability-density.html#the-shape-of-the-density",
+    "title": "Probability Density of the Failure Probability",
+    "section": "The shape of the density",
+    "text": "The shape of the density\nFigure 1 shows \\(f_P\\) for the pump of Seismic Fragility Curve at three PGAs. At a low PGA the probability piles up near 0, and at a high PGA near 1.\nThe exponent of \\(f_P\\) is a quadratic in \\(w = \\operatorname{erf}^{-1}(2p - 1)\\) with leading coefficient \\(1 - \\beta_R^2/\\beta_U^2\\), and \\(w\\) runs from \\(-\\infty\\) to \\(\\infty\\) as \\(p\\) runs from 0 to 1. The sign of that coefficient sets the shape:\n\n\\(\\beta_U &lt; \\beta_R\\): unimodal. The exponent is concave, so the density has a single peak and falls to 0 at both ends.\n\\(\\beta_U &gt; \\beta_R\\): bimodal. The exponent is convex, so the density has a single minimum and rises without bound at both ends, a peak at \\(p \\to 0\\) and another at \\(p \\to 1\\). The pump in Figure 1 is of this kind.\n\\(\\beta_U = \\beta_R\\): monotone. The exponent is linear in \\(w\\). At \\(A = A_m\\) it is \\(w^2 - w^2 = 0\\) and \\(P\\) is uniform on \\((0, 1)\\), which is why the curve at 980 Gal, where \\(\\beta_U\\) is close to \\(\\beta_R\\), is nearly flat.\n\n\n\n\n\n\n\n\n\nFigure 1: Probability density of the failure probability for the pump (\\(A_m\\) = 980 Gal, \\(\\beta_R\\) = 0.30, \\(\\beta_U\\) = 0.35) at three PGAs. Under the plot, each bar runs from the 5% to the 95% quantile with a tick at the median, and the diamond marks the mean: the values of the 5%, 50% and 95% confidence curves and of the mean fragility curve at that PGA. The vertical axis is cut at 4.",
+    "crumbs": [
+      "Home",
+      "Seismic PRA",
+      "My research",
+      "Probability Density of the Failure Probability"
+    ]
+  },
+  {
+    "objectID": "seismic-pra/basics/play-fragility-curves.html",
+    "href": "seismic-pra/basics/play-fragility-curves.html",
+    "title": "Play with Fragility Curves",
     "section": "",
-    "text": "Seismic PRA separates the spread in component capacity into two kinds.\n\nAleatory uncertainty \\(\\beta_R\\) is inherent randomness. Even for the same level of shaking, the outcome varies with the frequency content of the ground motion and the response of the structure. More data does not reduce it.\nEpistemic uncertainty \\(\\beta_U\\) is lack of knowledge about the median capacity \\(A_m\\). Further testing and analysis can reduce it.",
+    "text": "The top plot shows four lognormal fragility curves built from \\(A_m\\), \\(\\beta_R\\) and \\(\\beta_U\\) (Kennedy and Ravindra 1984), listed in Table 1 and explained in Seismic Fragility Curve.\nAt a chosen PGA \\(a\\), the epistemic uncertainty makes the failure probability itself uncertain. Its probability density, derived in Probability Density of the Failure Probability (Soga et al. 2023), is\n\\[\nf_P(p) = \\frac{\\beta_R}{\\beta_U}\\exp\\!\\left\\{w^2 - \\frac{\\left(\\ln(a/A_m) - \\sqrt{2}\\,\\beta_R\\,w\\right)^2}{2\\beta_U^2}\\right\\},\n\\qquad w = \\operatorname{erf}^{-1}(2p - 1)\n\\]\nThe bottom plot draws it. Its 5%, 50% and 95% quantiles are the values of the confidence curves at \\(a\\), and its mean is the value of the mean curve: the four points on the top plot.\n\n\n\nTable 1: The four curves on this page\n\n\n\n\n\nCurve\nMedian \\(A\\)\n\\(\\beta\\)\n\n\n\n\n5% confidence\n\\(A_m\\,e^{+1.645\\,\\beta_U}\\)\n\\(\\beta_R\\)\n\n\n50% confidence (median)\n\\(A_m\\)\n\\(\\beta_R\\)\n\n\n95% confidence\n\\(A_m\\,e^{-1.645\\,\\beta_U}\\)\n\\(\\beta_R\\)\n\n\nMean\n\\(A_m\\)\n\\(\\beta_C = \\sqrt{\\beta_R^2 + \\beta_U^2}\\)",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Aleatory and Epistemic Uncertainty"
+      "Play with Fragility Curves"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/aleatory-epistemic.html#two-kinds-of-uncertainty",
-    "href": "seismic-pra/basics/aleatory-epistemic.html#two-kinds-of-uncertainty",
-    "title": "Aleatory and Epistemic Uncertainty",
+    "objectID": "seismic-pra/basics/play-fragility-curves.html#curves-and-the-density-of-the-failure-probability",
+    "href": "seismic-pra/basics/play-fragility-curves.html#curves-and-the-density-of-the-failure-probability",
+    "title": "Play with Fragility Curves",
     "section": "",
-    "text": "Seismic PRA separates the spread in component capacity into two kinds.\n\nAleatory uncertainty \\(\\beta_R\\) is inherent randomness. Even for the same level of shaking, the outcome varies with the frequency content of the ground motion and the response of the structure. More data does not reduce it.\nEpistemic uncertainty \\(\\beta_U\\) is lack of knowledge about the median capacity \\(A_m\\). Further testing and analysis can reduce it.",
+    "text": "The top plot shows four lognormal fragility curves built from \\(A_m\\), \\(\\beta_R\\) and \\(\\beta_U\\) (Kennedy and Ravindra 1984), listed in Table 1 and explained in Seismic Fragility Curve.\nAt a chosen PGA \\(a\\), the epistemic uncertainty makes the failure probability itself uncertain. Its probability density, derived in Probability Density of the Failure Probability (Soga et al. 2023), is\n\\[\nf_P(p) = \\frac{\\beta_R}{\\beta_U}\\exp\\!\\left\\{w^2 - \\frac{\\left(\\ln(a/A_m) - \\sqrt{2}\\,\\beta_R\\,w\\right)^2}{2\\beta_U^2}\\right\\},\n\\qquad w = \\operatorname{erf}^{-1}(2p - 1)\n\\]\nThe bottom plot draws it. Its 5%, 50% and 95% quantiles are the values of the confidence curves at \\(a\\), and its mean is the value of the mean curve: the four points on the top plot.\n\n\n\nTable 1: The four curves on this page\n\n\n\n\n\nCurve\nMedian \\(A\\)\n\\(\\beta\\)\n\n\n\n\n5% confidence\n\\(A_m\\,e^{+1.645\\,\\beta_U}\\)\n\\(\\beta_R\\)\n\n\n50% confidence (median)\n\\(A_m\\)\n\\(\\beta_R\\)\n\n\n95% confidence\n\\(A_m\\,e^{-1.645\\,\\beta_U}\\)\n\\(\\beta_R\\)\n\n\nMean\n\\(A_m\\)\n\\(\\beta_C = \\sqrt{\\beta_R^2 + \\beta_U^2}\\)",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Aleatory and Epistemic Uncertainty"
+      "Play with Fragility Curves"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/aleatory-epistemic.html#a-family-of-fragility-curves",
-    "href": "seismic-pra/basics/aleatory-epistemic.html#a-family-of-fragility-curves",
-    "title": "Aleatory and Epistemic Uncertainty",
-    "section": "A family of fragility curves",
-    "text": "A family of fragility curves\nTreating \\(\\beta_U\\) as uncertainty in the estimated median turns the single fragility curve into a family of curves, one for each confidence level \\(Q\\).\n\\[\nf_Q(a) = \\Phi\\!\\left(\\frac{\\ln(a/A_m) + \\beta_U\\,\\Phi^{-1}(Q)}{\\beta_R}\\right)\n\\]\nThe 95% confidence curve is the upper curve: with 95% confidence, the failure probability is no higher than this. The circle in Figure 1 marks the HCLPF point from the previous article.\n\n\n\n\n\n\n\n\nFigure 1: Family of fragility curves (\\(A_m\\) = 980 Gal, \\(\\beta_R\\) = 0.30, \\(\\beta_U\\) = 0.35). The dashed lines are the 5% and 95% confidence curves. The circle is the point on the 95% curve where the failure probability is 5% (HCLPF ≈ 336 Gal).",
+    "objectID": "seismic-pra/basics/play-fragility-curves.html#play-with-the-curves",
+    "href": "seismic-pra/basics/play-fragility-curves.html#play-with-the-curves",
+    "title": "Play with Fragility Curves",
+    "section": "Play with the curves",
+    "text": "Play with the curves\nSet \\(A_m\\), \\(\\beta_R\\) and \\(\\beta_U\\), then pick a PGA with its slider or by dragging across the top plot. Marks under the bottom plot show the four values at \\(a\\); the curve picked below the plots is drawn as a line across the density, and for a confidence curve the area to its left is shaded. When \\(\\beta_U &gt; \\beta_R\\) the density rises without bound at \\(p \\to 0\\) and \\(p \\to 1\\), so the bottom plot stops at a density of 5 and cuts anything above.\n\n\n  \n    Median capacity Am\n    980 Gal\n    \n  \n  \n    Aleatory βR\n    0.30\n    \n  \n  \n    Epistemic βU\n    0.35\n    \n  \n  \n    PGA a\n    800 Gal\n    \n  \n\n\n  The interactive plots need JavaScript. The table above gives the four curves.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Aleatory and Epistemic Uncertainty"
+      "Play with Fragility Curves"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/aleatory-epistemic.html#mean-fragility",
-    "href": "seismic-pra/basics/aleatory-epistemic.html#mean-fragility",
-    "title": "Aleatory and Epistemic Uncertainty",
-    "section": "Mean fragility",
-    "text": "Mean fragility\nAveraging the family over \\(Q\\) gives a single mean fragility curve.\n\\[\n\\bar f(a) = \\Phi\\!\\left(\\frac{\\ln(a/A_m)}{\\beta_C}\\right),\\qquad \\beta_C = \\sqrt{\\beta_R^2 + \\beta_U^2}\n\\]\nThe mean curve is flatter than the median curve, so it gives higher failure probabilities at low accelerations. At \\(a = 500\\) Gal, for example, the median curve gives 1.2% and the mean curve gives 7.2%.\n\n\n\n\n\n\nTipThe split is a modelling choice\n\n\n\nWhether a given uncertainty counts as aleatory or epistemic is partly a modelling choice. If \\(\\beta_C\\) stays the same, the mean fragility does not change, but the spread between the confidence curves does.",
+    "objectID": "seismic-pra/basics/play-fragility-curves.html#things-to-try",
+    "href": "seismic-pra/basics/play-fragility-curves.html#things-to-try",
+    "title": "Play with Fragility Curves",
+    "section": "Things to try",
+    "text": "Things to try\n\nSet \\(\\beta_U\\) to 0. The four curves become one, and the density collapses into a single spike at that curve’s value: without epistemic uncertainty the failure probability is known.\nMake \\(\\beta_U\\) smaller than \\(\\beta_R\\). The density has a single peak and falls to 0 at both ends.\nMake \\(\\beta_U\\) larger than \\(\\beta_R\\). The density rises at both ends and runs off the top of the plot.\nSet \\(\\beta_U = \\beta_R\\) and \\(a = A_m\\). The density is flat: the failure probability is uniform on \\((0, 1)\\).\nMove \\(a\\) from low to high. The probability moves from near 0 to near 1, and the marks follow the four points on the curves.\nPick 5%, 50% or 95% in the legend. The shaded area up to that curve’s value is exactly that probability.\nWatch the HCLPF. It depends on \\(\\beta_R + \\beta_U\\), so it moves even when \\(\\beta_C\\) is held fixed.\n\n\n\n\n\n\n\nNoteReading the density\n\n\n\nThe failure probability \\(p\\) has no unit, and neither does its density, but the height of the density is still not a probability. Only areas under it are: the area to the left of a confidence curve’s value \\(f_Q(a)\\) is \\(Q\\).",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Aleatory and Epistemic Uncertainty"
+      "Play with Fragility Curves"
     ]
   },
   {
@@ -263,68 +289,81 @@
     "text": "How it is built\nThe site is built with Quarto and published on GitHub Pages. Equations are rendered with MathJax."
   },
   {
-    "objectID": "seismic-pra/basics/hazard-fragility.html",
-    "href": "seismic-pra/basics/hazard-fragility.html",
-    "title": "Seismic Hazard and Fragility",
+    "objectID": "seismic-pra/basics/fragility-curve.html",
+    "href": "seismic-pra/basics/fragility-curve.html",
+    "title": "Seismic Fragility Curve",
     "section": "",
-    "text": "The seismic hazard curve \\(H(a)\\) gives the mean number of times per year that the peak ground acceleration (PGA) at a site exceeds \\(a\\). Its unit is per year. For example, \\(H(a) = 10^{-4}\\) /yr means that shaking stronger than \\(a\\) occurs on average once every 10,000 years.\n\n\n\n\n\n\nNoteGal\n\n\n\nA unit of acceleration: 1 Gal = 1 cm/s². Gravitational acceleration is about 980 Gal.",
+    "text": "A fragility curve gives the conditional probability that a component fails when the peak ground acceleration (PGA) at its site is \\(a\\). If the component capacity \\(R\\) is lognormally distributed, the curve is (Kennedy and Ravindra 1984)\n\\[\nP_f(a) = \\Pr[R \\leq a] = \\Phi\\!\\left(\\frac{\\ln(a/A_m)}{\\beta}\\right)\n\\]\nwhere \\(A_m\\) is the median capacity, \\(\\beta\\) is the logarithmic standard deviation, and \\(\\Phi\\) is the standard normal CDF. At \\(a = A_m\\) the failure probability is exactly 0.5.\n\n\n\n\n\n\nNoteGal\n\n\n\nA unit of acceleration: 1 Gal = 1 cm/s². Gravitational acceleration is about 980 Gal.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Seismic Hazard and Fragility"
+      "Seismic Fragility Curve"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/hazard-fragility.html#how-often-the-seismic-hazard-curve",
-    "href": "seismic-pra/basics/hazard-fragility.html#how-often-the-seismic-hazard-curve",
-    "title": "Seismic Hazard and Fragility",
+    "objectID": "seismic-pra/basics/fragility-curve.html#the-fragility-curve",
+    "href": "seismic-pra/basics/fragility-curve.html#the-fragility-curve",
+    "title": "Seismic Fragility Curve",
     "section": "",
-    "text": "The seismic hazard curve \\(H(a)\\) gives the mean number of times per year that the peak ground acceleration (PGA) at a site exceeds \\(a\\). Its unit is per year. For example, \\(H(a) = 10^{-4}\\) /yr means that shaking stronger than \\(a\\) occurs on average once every 10,000 years.\n\n\n\n\n\n\nNoteGal\n\n\n\nA unit of acceleration: 1 Gal = 1 cm/s². Gravitational acceleration is about 980 Gal.",
+    "text": "A fragility curve gives the conditional probability that a component fails when the peak ground acceleration (PGA) at its site is \\(a\\). If the component capacity \\(R\\) is lognormally distributed, the curve is (Kennedy and Ravindra 1984)\n\\[\nP_f(a) = \\Pr[R \\leq a] = \\Phi\\!\\left(\\frac{\\ln(a/A_m)}{\\beta}\\right)\n\\]\nwhere \\(A_m\\) is the median capacity, \\(\\beta\\) is the logarithmic standard deviation, and \\(\\Phi\\) is the standard normal CDF. At \\(a = A_m\\) the failure probability is exactly 0.5.\n\n\n\n\n\n\nNoteGal\n\n\n\nA unit of acceleration: 1 Gal = 1 cm/s². Gravitational acceleration is about 980 Gal.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Seismic Hazard and Fragility"
+      "Seismic Fragility Curve"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/hazard-fragility.html#how-fragile-the-fragility-curve",
-    "href": "seismic-pra/basics/hazard-fragility.html#how-fragile-the-fragility-curve",
-    "title": "Seismic Hazard and Fragility",
-    "section": "How fragile: the fragility curve",
-    "text": "How fragile: the fragility curve\nA fragility curve gives the conditional probability that a component fails when it experiences shaking of strength \\(a\\). If the component capacity \\(R\\) is lognormally distributed, the curve is (Kennedy and Ravindra 1984)\n\\[\nP_f(a) = \\Pr[R \\leq a] = \\Phi\\!\\left(\\frac{\\ln(a/A_m)}{\\beta}\\right)\n\\]\nwhere \\(A_m\\) is the median capacity, \\(\\beta\\) is the logarithmic standard deviation, and \\(\\Phi\\) is the standard normal CDF. At \\(a = A_m\\) the failure probability is exactly 0.5.",
+    "objectID": "seismic-pra/basics/fragility-curve.html#two-kinds-of-uncertainty",
+    "href": "seismic-pra/basics/fragility-curve.html#two-kinds-of-uncertainty",
+    "title": "Seismic Fragility Curve",
+    "section": "Two kinds of uncertainty",
+    "text": "Two kinds of uncertainty\nSeismic PRA separates the spread in component capacity into two kinds.\n\nAleatory uncertainty \\(\\beta_R\\) is inherent randomness. Even for the same level of shaking, the outcome varies with the frequency content of the ground motion and the response of the structure. More data does not reduce it.\nEpistemic uncertainty \\(\\beta_U\\) is lack of knowledge about the median capacity \\(A_m\\). Further testing and analysis can reduce it.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Seismic Hazard and Fragility"
+      "Seismic Fragility Curve"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/hazard-fragility.html#combining-the-two",
-    "href": "seismic-pra/basics/hazard-fragility.html#combining-the-two",
-    "title": "Seismic Hazard and Fragility",
-    "section": "Combining the two",
-    "text": "Combining the two\nWeighting the failure probability at each level of shaking by how often that shaking occurs, and summing, gives the annual failure frequency \\(\\nu\\).\n\\[\n\\nu = \\int_0^{\\infty} P_f(a)\\,\\left|\\frac{\\mathrm{d}H(a)}{\\mathrm{d}a}\\right|\\,\\mathrm{d}a\n\\]\nA real assessment repeats this calculation for each accident sequence, which describes the combinations of failed components that lead to core damage.",
+    "objectID": "seismic-pra/basics/fragility-curve.html#a-family-of-fragility-curves",
+    "href": "seismic-pra/basics/fragility-curve.html#a-family-of-fragility-curves",
+    "title": "Seismic Fragility Curve",
+    "section": "A family of fragility curves",
+    "text": "A family of fragility curves\nTreating \\(\\beta_U\\) as uncertainty in the estimated median turns the single fragility curve into a family of curves, one for each confidence level \\(Q\\).\n\\[\nf_Q(a) = \\Phi\\!\\left(\\frac{\\ln(a/A_m) + \\beta_U\\,\\Phi^{-1}(Q)}{\\beta_R}\\right)\n\\]\nThe 95% confidence curve is the upper curve: with 95% confidence, the failure probability is no higher than this. At each PGA the confidence curves are quantiles of the probability density of the failure probability, derived in Probability Density of the Failure Probability. The circle in Figure 1 marks the HCLPF point, described in the last section. Play with Fragility Curves lets you change \\(A_m\\), \\(\\beta_R\\) and \\(\\beta_U\\) and see the curves move.\n\n\n\n\n\n\n\n\nFigure 1: Family of fragility curves (\\(A_m\\) = 980 Gal, \\(\\beta_R\\) = 0.30, \\(\\beta_U\\) = 0.35). The dashed lines are the 5% and 95% confidence curves. The circle is the point on the 95% curve where the failure probability is 5% (HCLPF ≈ 336 Gal).",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Seismic Hazard and Fragility"
+      "Seismic Fragility Curve"
     ]
   },
   {
-    "objectID": "seismic-pra/basics/hazard-fragility.html#a-measure-of-margin-hclpf",
-    "href": "seismic-pra/basics/hazard-fragility.html#a-measure-of-margin-hclpf",
-    "title": "Seismic Hazard and Fragility",
+    "objectID": "seismic-pra/basics/fragility-curve.html#mean-fragility",
+    "href": "seismic-pra/basics/fragility-curve.html#mean-fragility",
+    "title": "Seismic Fragility Curve",
+    "section": "Mean fragility",
+    "text": "Mean fragility\nAveraging the family over \\(Q\\) gives a single mean fragility curve.\n\\[\n\\bar f(a) = \\Phi\\!\\left(\\frac{\\ln(a/A_m)}{\\beta_C}\\right),\\qquad \\beta_C = \\sqrt{\\beta_R^2 + \\beta_U^2}\n\\]\nThe mean curve is flatter than the median curve, so it gives higher failure probabilities at low accelerations. At \\(a = 500\\) Gal, for example, the median curve gives 1.2% and the mean curve gives 7.2%.\n\n\n\n\n\n\nTipThe split is a modelling choice\n\n\n\nWhether a given uncertainty counts as aleatory or epistemic is partly a modelling choice. If \\(\\beta_C\\) stays the same, the mean fragility does not change, but the spread between the confidence curves does.",
+    "crumbs": [
+      "Home",
+      "Seismic PRA",
+      "Basics",
+      "Seismic Fragility Curve"
+    ]
+  },
+  {
+    "objectID": "seismic-pra/basics/fragility-curve.html#a-measure-of-margin-hclpf",
+    "href": "seismic-pra/basics/fragility-curve.html#a-measure-of-margin-hclpf",
+    "title": "Seismic Fragility Curve",
     "section": "A measure of margin: HCLPF",
-    "text": "A measure of margin: HCLPF\nThe median alone does not show how much margin a component has, so the HCLPF (High Confidence of Low Probability of Failure) capacity is widely used. It is the acceleration at which there is 95% confidence that the failure probability is at most 5%, and it is approximated by the expression below. \\(\\beta_R\\) and \\(\\beta_U\\) are explained in the next article.\n\\[\na_{\\mathrm{HCLPF}} \\approx A_m \\exp\\{-1.645\\,(\\beta_R + \\beta_U)\\}\n\\]\n\n\n\nTable 1: Example component parameters and HCLPF\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\n\\(A_m\\) [Gal]\n\\(\\beta_R\\)\n\\(\\beta_U\\)\n\\(\\beta_C\\)\nHCLPF [Gal]\n\n\n\n\nPump\n980\n0.30\n0.35\n0.461\n336\n\n\nElectrical panel\n1,250\n0.25\n0.45\n0.515\n395\n\n\nPiping\n1,600\n0.28\n0.32\n0.425\n596\n\n\n\n\n\n\nThe electrical panel’s median is about 1.3 times the pump’s, but its larger \\(\\beta_R + \\beta_U\\) shrinks the HCLPF ratio to about 1.2.",
+    "text": "A measure of margin: HCLPF\nThe median alone does not show how much margin a component has, so the HCLPF (High Confidence of Low Probability of Failure) capacity is widely used. It is the acceleration at which there is 95% confidence that the failure probability is at most 5%, and it is approximated by the expression below.\n\\[\na_{\\mathrm{HCLPF}} \\approx A_m \\exp\\{-1.645\\,(\\beta_R + \\beta_U)\\}\n\\]\n\n\n\nTable 1: Example component parameters and HCLPF\n\n\n\n\n\n\n\n\n\n\n\n\n\nComponent\n\\(A_m\\) [Gal]\n\\(\\beta_R\\)\n\\(\\beta_U\\)\n\\(\\beta_C\\)\nHCLPF [Gal]\n\n\n\n\nPump\n980\n0.30\n0.35\n0.461\n336\n\n\nElectrical panel\n1,250\n0.25\n0.45\n0.515\n395\n\n\nPiping\n1,600\n0.28\n0.32\n0.425\n596\n\n\n\n\n\n\nThe electrical panel’s median is about 1.3 times the pump’s, but its larger \\(\\beta_R + \\beta_U\\) shrinks the HCLPF ratio to about 1.2.",
     "crumbs": [
       "Home",
       "Seismic PRA",
       "Basics",
-      "Seismic Hazard and Fragility"
+      "Seismic Fragility Curve"
     ]
   }
 ]

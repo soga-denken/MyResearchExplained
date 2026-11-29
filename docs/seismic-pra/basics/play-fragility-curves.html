@@ -6,10 +6,10 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="keywords" content="Safety factor, median capacity, lognormal model">
-<meta name="description" content="How the median capacity and the two logarithmic standard deviations of one component are built up from its design and response analysis.">
+<meta name="keywords" content="Fragility curve, epistemic uncertainty, probability density, inverse error function, HCLPF">
+<meta name="description" content="Change the median capacity and the two logarithmic standard deviations, pick a PGA, and see the failure probability as a point on each fragility curve and as a probability density across them.">
 
-<title>Deriving the Fragility Curve of a Single Component – My Research Explained</title>
+<title>Play with Fragility Curves – My Research Explained</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -57,8 +57,8 @@ div.csl-indent {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../common-cause-failure/basics/play-ccf-models.html" rel="next">
-<link href="../../seismic-pra/basics/aleatory-epistemic.html" rel="prev">
+<link href="../../seismic-pra/my-research/failure-probability-density.html" rel="next">
+<link href="../../seismic-pra/basics/fragility-curve.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -105,8 +105,8 @@ div.csl-indent {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap">
-<script>window.MRE_CONFIG = {"accordion":true,"remember":true,"topics":{"Common Cause Failure":{"note":"How one shared cause fails redundant components together, and how parametric models divide a component’s failure probability."},"Seismic PRA":{"note":"How shaking frequency and component fragility combine into an annual failure frequency."}}};</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","articleSection":["Seismic PRA","My research"],"description":"How the median capacity and the two logarithmic standard deviations of one component are built up from its design and response analysis.","headline":"Deriving the Fragility Curve of a Single Component","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"My Research Explained","url":"https://pra.kanagawa.jp/"},"keywords":["Safety factor","median capacity","lognormal model"],"mainEntityOfPage":"https://pra.kanagawa.jp/seismic-pra/my-research/single-fragility.html","url":"https://pra.kanagawa.jp/seismic-pra/my-research/single-fragility.html"}</script>
+<script>window.MRE_CONFIG = {"accordion":true,"remember":true,"topics":{"Common Cause Failure":{"note":"How one shared cause fails redundant components together, and how parametric models divide a component’s failure probability."},"Seismic PRA":{"note":"How likely a component is to fail at a given level of shaking, and how uncertain that estimate is."}}};</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","articleSection":["Seismic PRA","Basics"],"description":"Change the median capacity and the two logarithmic standard deviations, pick a PGA, and see the failure probability as a point on each fragility curve and as a probability density across them.","headline":"Play with Fragility Curves","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"My Research Explained","url":"https://pra.kanagawa.jp/"},"keywords":["Fragility curve","epistemic uncertainty","probability density","inverse error function","HCLPF"],"mainEntityOfPage":"https://pra.kanagawa.jp/seismic-pra/basics/play-fragility-curves.html","url":"https://pra.kanagawa.jp/seismic-pra/basics/play-fragility-curves.html"}</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -139,17 +139,18 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/mre/mre.css">
-<meta property="og:title" content="Deriving the Fragility Curve of a Single Component – My Research Explained">
-<meta property="og:description" content="How the median capacity and the two logarithmic standard deviations of one component are built up from its design and response analysis.">
+<link rel="stylesheet" href="play-fragility-curves.css">
+<meta property="og:title" content="Play with Fragility Curves – My Research Explained">
+<meta property="og:description" content="Change the median capacity and the two logarithmic standard deviations, pick a PGA, and see the failure probability as a point on each fragility curve and as a probability density across them.">
 <meta property="og:image" content="https://pra.kanagawa.jp/assets/og-image.png">
 <meta property="og:site_name" content="My Research Explained">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="Deriving the Fragility Curve of a Single Component – My Research Explained">
-<meta name="twitter:description" content="How the median capacity and the two logarithmic standard deviations of one component are built up from its design and response analysis.">
+<meta name="twitter:title" content="Play with Fragility Curves – My Research Explained">
+<meta name="twitter:description" content="Change the median capacity and the two logarithmic standard deviations, pick a PGA, and see the failure probability as a point on each fragility curve and as a probability density across them.">
 <meta name="twitter:image" content="https://pra.kanagawa.jp/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://pra.kanagawa.jp/seismic-pra/my-research/single-fragility.html">
+<link rel="canonical" href="https://pra.kanagawa.jp/seismic-pra/basics/play-fragility-curves.html">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -360,7 +361,7 @@ window.Quarto = {
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">Deriving the Fragility Curve of a Single Component</h1>
+          <h1 class="quarto-secondary-nav-title">Play with Fragility Curves</h1>
         </a>     
     </div>
   </nav>
@@ -382,34 +383,34 @@ window.Quarto = {
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-2-label">Basics</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/basics/hazard-fragility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Seismic Hazard and Fragility</span></a>
+  <a href="../../seismic-pra/basics/fragility-curve.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Seismic Fragility Curve</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/basics/aleatory-epistemic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aleatory and Epistemic Uncertainty</span></a>
+  <a href="../../seismic-pra/basics/play-fragility-curves.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Play with Fragility Curves</span></a>
   </div>
 </li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-3-label">My research</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../seismic-pra/my-research/single-fragility.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Deriving the Fragility Curve of a Single Component</span></a>
+  <a href="../../seismic-pra/my-research/failure-probability-density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Probability Density of the Failure Probability</span></a>
   </div>
 </li>
       </ul>
@@ -454,9 +455,9 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#three-numbers-to-estimate" id="toc-three-numbers-to-estimate" class="nav-link active" data-scroll-target="#three-numbers-to-estimate">Three numbers to estimate</a></li>
-  <li><a href="#median-capacity-from-safety-factors" id="toc-median-capacity-from-safety-factors" class="nav-link" data-scroll-target="#median-capacity-from-safety-factors">Median capacity from safety factors</a></li>
-  <li><a href="#combining-the-variabilities" id="toc-combining-the-variabilities" class="nav-link" data-scroll-target="#combining-the-variabilities">Combining the variabilities</a></li>
+  <li><a href="#curves-and-the-density-of-the-failure-probability" id="toc-curves-and-the-density-of-the-failure-probability" class="nav-link active" data-scroll-target="#curves-and-the-density-of-the-failure-probability">Curves and the density of the failure probability</a></li>
+  <li><a href="#play-with-the-curves" id="toc-play-with-the-curves" class="nav-link" data-scroll-target="#play-with-the-curves">Play with the curves</a></li>
+  <li><a href="#things-to-try" id="toc-things-to-try" class="nav-link" data-scroll-target="#things-to-try">Things to try</a></li>
   </ul>
 </nav>
     </div>
@@ -466,140 +467,132 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">Deriving the Fragility Curve of a Single Component</h1>
+<h1 class="title d-none d-lg-block">Play with Fragility Curves</h1>
   <div class="quarto-categories">
     <div class="quarto-category">Seismic PRA</div>
-    <div class="quarto-category">My research</div>
+    <div class="quarto-category">Basics</div>
   </div>
   </div>
 
 <div>
   <div class="description">
-    How the median capacity and the two logarithmic standard deviations of one component are built up from its design and response analysis.
+    Change the median capacity and the two logarithmic standard deviations, pick a PGA, and see the failure probability as a point on each fragility curve and as a probability density across them.
   </div>
 </div>
 
 <div class="quarto-title-meta">
           <div>
     <div class="quarto-title-meta-heading">Keywords</div>
-    <div class="quarto-title-meta-contents"><p>Safety factor, median capacity, lognormal model</p></div>
+    <div class="quarto-title-meta-contents"><p>Fragility curve, epistemic uncertainty, probability density, inverse error function, HCLPF</p></div>
   </div>
   </div>
 
 </header>
 
 
-<section id="three-numbers-to-estimate" class="level2">
-<h2 class="anchored" data-anchor-id="three-numbers-to-estimate">Three numbers to estimate</h2>
-<p>Under the lognormal model, a component’s fragility curve is fixed by three numbers: the median capacity <span class="math inline">\(A_m\)</span>, the aleatory uncertainty <span class="math inline">\(\beta_R\)</span> and the epistemic uncertainty <span class="math inline">\(\beta_U\)</span>. Deriving the curve means estimating these three numbers from the component’s design, response analysis and test data.</p>
-</section>
-<section id="median-capacity-from-safety-factors" class="level2">
-<h2 class="anchored" data-anchor-id="median-capacity-from-safety-factors">Median capacity from safety factors</h2>
-<p>The median capacity is written as the ground-motion level used in the design or response analysis, <span class="math inline">\(a_{\mathrm{ref}}\)</span>, multiplied by a median safety factor <span class="math inline">\(F\)</span> <span class="citation" data-cites="kennedy1984">(<a href="#ref-kennedy1984" role="doc-biblioref">Kennedy and Ravindra 1984</a>)</span>.</p>
+<section id="curves-and-the-density-of-the-failure-probability" class="level2">
+<h2 class="anchored" data-anchor-id="curves-and-the-density-of-the-failure-probability">Curves and the density of the failure probability</h2>
+<p>The top plot shows four lognormal fragility curves built from <span class="math inline">\(A_m\)</span>, <span class="math inline">\(\beta_R\)</span> and <span class="math inline">\(\beta_U\)</span> <span class="citation" data-cites="kennedy1984">(<a href="#ref-kennedy1984" role="doc-biblioref">Kennedy and Ravindra 1984</a>)</span>, listed in <a href="#tbl-curves" class="quarto-xref">Table&nbsp;1</a> and explained in <a href="../../seismic-pra/basics/fragility-curve.html">Seismic Fragility Curve</a>.</p>
+<p>At a chosen PGA <span class="math inline">\(a\)</span>, the epistemic uncertainty makes the failure probability itself uncertain. Its probability density, derived in <a href="../../seismic-pra/my-research/failure-probability-density.html">Probability Density of the Failure Probability</a> <span class="citation" data-cites="soga2023">(<a href="#ref-soga2023" role="doc-biblioref">Soga et al. 2023</a>)</span>, is</p>
 <p><span class="math display">\[
-A_m = F\,a_{\mathrm{ref}},\qquad F = F_C\,F_{RS}
+f_P(p) = \frac{\beta_R}{\beta_U}\exp\!\left\{w^2 - \frac{\left(\ln(a/A_m) - \sqrt{2}\,\beta_R\,w\right)^2}{2\beta_U^2}\right\},
+\qquad w = \operatorname{erf}^{-1}(2p - 1)
 \]</span></p>
-<p>The capacity factor <span class="math inline">\(F_C\)</span> is the ratio of the component’s median strength to the demand in the design analysis. The response factor <span class="math inline">\(F_{RS}\)</span> is the ratio of the design response to the median realistic response. Each is a product of sub-factors for strength, inelastic energy absorption, spectral shape, damping, modelling and soil–structure interaction:</p>
-<p><span class="math display">\[
-F_C = F_S\,F_\mu,\qquad F_{RS} = F_{SA}\,F_\delta\,F_M\,F_{SSI}
-\]</span></p>
-</section>
-<section id="combining-the-variabilities" class="level2">
-<h2 class="anchored" data-anchor-id="combining-the-variabilities">Combining the variabilities</h2>
-<p>Each sub-factor is treated as lognormal with its own <span class="math inline">\(\beta_{R,i}\)</span> and <span class="math inline">\(\beta_{U,i}\)</span>. A product of independent lognormal variables is lognormal, and the variances of the logarithms add, so</p>
-<p><span class="math display">\[
-\beta_R = \sqrt{\sum_i \beta_{R,i}^2},\qquad \beta_U = \sqrt{\sum_i \beta_{U,i}^2}
-\]</span></p>
-<div id="tbl-factors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>The bottom plot draws it. Its 5%, 50% and 95% quantiles are the values of the confidence curves at <span class="math inline">\(a\)</span>, and its mean is the value of the mean curve: the four points on the top plot.</p>
+<div id="tbl-curves" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-factors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Illustrative breakdown of the safety factor (<span class="math inline">\(a_\mathrm{ref}\)</span> = 300 Gal)
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: The four curves on this page
 </figcaption>
-<div aria-describedby="tbl-factors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div aria-describedby="tbl-curves-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
-<colgroup>
-<col style="width: 45%">
-<col style="width: 14%">
-<col style="width: 15%">
-<col style="width: 12%">
-<col style="width: 12%">
-</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Sub-factor</th>
-<th style="text-align: left;">Symbol</th>
-<th style="text-align: right;">Median</th>
-<th style="text-align: right;"><span class="math inline">\(\beta_{R,i}\)</span></th>
-<th style="text-align: right;"><span class="math inline">\(\beta_{U,i}\)</span></th>
+<th style="text-align: left;">Curve</th>
+<th style="text-align: left;">Median <span class="math inline">\(A\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(\beta\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Strength</td>
-<td style="text-align: left;"><span class="math inline">\(F_S\)</span></td>
-<td style="text-align: right;">1.80</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">0.20</td>
+<td style="text-align: left;">5% confidence</td>
+<td style="text-align: left;"><span class="math inline">\(A_m\,e^{+1.645\,\beta_U}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta_R\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Inelastic energy absorption</td>
-<td style="text-align: left;"><span class="math inline">\(F_\mu\)</span></td>
-<td style="text-align: right;">1.35</td>
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">0.15</td>
+<td style="text-align: left;">50% confidence (median)</td>
+<td style="text-align: left;"><span class="math inline">\(A_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta_R\)</span></td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Spectral shape</td>
-<td style="text-align: left;"><span class="math inline">\(F_{SA}\)</span></td>
-<td style="text-align: right;">1.15</td>
-<td style="text-align: right;">0.22</td>
-<td style="text-align: right;">0.12</td>
+<td style="text-align: left;">95% confidence</td>
+<td style="text-align: left;"><span class="math inline">\(A_m\,e^{-1.645\,\beta_U}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta_R\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Damping</td>
-<td style="text-align: left;"><span class="math inline">\(F_\delta\)</span></td>
-<td style="text-align: right;">1.05</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.10</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Modelling</td>
-<td style="text-align: left;"><span class="math inline">\(F_M\)</span></td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">0.15</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Soil–structure interaction</td>
-<td style="text-align: left;"><span class="math inline">\(F_{SSI}\)</span></td>
-<td style="text-align: right;">1.11</td>
-<td style="text-align: right;">0.12</td>
-<td style="text-align: right;">0.12</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>Combined</strong></td>
-<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
-<td style="text-align: right;"><strong>3.26</strong></td>
-<td style="text-align: right;"><strong>0.30</strong></td>
-<td style="text-align: right;"><strong>0.35</strong></td>
+<td style="text-align: left;">Mean</td>
+<td style="text-align: left;"><span class="math inline">\(A_m\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\beta_C = \sqrt{\beta_R^2 + \beta_U^2}\)</span></td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>With these values, <span class="math inline">\(A_m = 300 \times 3.26 \approx 977\)</span> Gal, <span class="math inline">\(\beta_R \approx 0.30\)</span> and <span class="math inline">\(\beta_U \approx 0.35\)</span>, close to the pump in Table 1 of <a href="../../seismic-pra/basics/hazard-fragility.html#tbl-params">Seismic Hazard and Fragility</a>.</p>
+</section>
+<section id="play-with-the-curves" class="level2">
+<h2 class="anchored" data-anchor-id="play-with-the-curves">Play with the curves</h2>
+<p>Set <span class="math inline">\(A_m\)</span>, <span class="math inline">\(\beta_R\)</span> and <span class="math inline">\(\beta_U\)</span>, then pick a PGA with its slider or by dragging across the top plot. Marks under the bottom plot show the four values at <span class="math inline">\(a\)</span>; the curve picked below the plots is drawn as a line across the density, and for a confidence curve the area to its left is shaded. When <span class="math inline">\(\beta_U &gt; \beta_R\)</span> the density rises without bound at <span class="math inline">\(p \to 0\)</span> and <span class="math inline">\(p \to 1\)</span>, so the bottom plot stops at a density of 5 and cuts anything above.</p>
+<div class="fc-player">
+<div class="fc-controls">
+  <div class="fc-control">
+    <label for="fc-am">Median capacity <i>A</i><sub>m</sub></label>
+    <output id="fc-am-out" for="fc-am">980 Gal</output>
+    <input type="range" id="fc-am" min="100" max="3000" step="10" value="980">
+  </div>
+  <div class="fc-control">
+    <label for="fc-br">Aleatory <i>β</i><sub>R</sub></label>
+    <output id="fc-br-out" for="fc-br">0.30</output>
+    <input type="range" id="fc-br" min="0.05" max="0.8" step="0.01" value="0.3">
+  </div>
+  <div class="fc-control">
+    <label for="fc-bu">Epistemic <i>β</i><sub>U</sub></label>
+    <output id="fc-bu-out" for="fc-bu">0.35</output>
+    <input type="range" id="fc-bu" min="0" max="0.8" step="0.01" value="0.35">
+  </div>
+  <div class="fc-control fc-control-a">
+    <label for="fc-a">PGA <i>a</i></label>
+    <output id="fc-a-out" for="fc-a">800 Gal</output>
+    <input type="range" id="fc-a" min="0" max="4000" step="1" value="800">
+  </div>
+</div>
+<div class="fc-figure" id="fc-figure">
+  <p class="fc-fallback">The interactive plots need JavaScript. The table above gives the four curves.</p>
+</div>
+</div>
+</section>
+<section id="things-to-try" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-try">Things to try</h2>
+<ul>
+<li><strong>Set <span class="math inline">\(\beta_U\)</span> to 0.</strong> The four curves become one, and the density collapses into a single spike at that curve’s value: without epistemic uncertainty the failure probability is known.</li>
+<li><strong>Make <span class="math inline">\(\beta_U\)</span> smaller than <span class="math inline">\(\beta_R\)</span>.</strong> The density has a single peak and falls to 0 at both ends.</li>
+<li><strong>Make <span class="math inline">\(\beta_U\)</span> larger than <span class="math inline">\(\beta_R\)</span>.</strong> The density rises at both ends and runs off the top of the plot.</li>
+<li><strong>Set <span class="math inline">\(\beta_U = \beta_R\)</span> and <span class="math inline">\(a = A_m\)</span>.</strong> The density is flat: the failure probability is uniform on <span class="math inline">\((0, 1)\)</span>.</li>
+<li><strong>Move <span class="math inline">\(a\)</span> from low to high.</strong> The probability moves from near 0 to near 1, and the marks follow the four points on the curves.</li>
+<li><strong>Pick 5%, 50% or 95% in the legend.</strong> The shaded area up to that curve’s value is exactly that probability.</li>
+<li><strong>Watch the HCLPF.</strong> It depends on <span class="math inline">\(\beta_R + \beta_U\)</span>, so it moves even when <span class="math inline">\(\beta_C\)</span> is held fixed.</li>
+</ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Assumptions
+<span class="screen-reader-only">Note</span>Reading the density
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Combining by root-sum-of-squares assumes the sub-factors are independent. Whether each source of variability counts as aleatory or epistemic is decided factor by factor.</p>
+<p>The failure probability <span class="math inline">\(p\)</span> has no unit, and neither does its density, but the height of the density is still not a probability. Only areas under it are: the area to the left of a confidence curve’s value <span class="math inline">\(f_Q(a)\)</span> is <span class="math inline">\(Q\)</span>.</p>
 </div>
 </div>
 
@@ -610,6 +603,9 @@ Table&nbsp;1: Illustrative breakdown of the safety factor (<span class="math inl
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-kennedy1984" class="csl-entry" role="listitem">
 Kennedy, R. P., and M. K. Ravindra. 1984. <span>“Seismic Fragilities for Nuclear Power Plant Risk Studies.”</span> <em>Nuclear Engineering and Design</em> 79 (1): 47–68.
+</div>
+<div id="ref-soga2023" class="csl-entry" role="listitem">
+Soga, S., E. Higo, and H. Miura. 2023. <span>“A Fragility Curve Based on the Transformation of a Random Variable.”</span> <em>Journal of Nuclear Science and Technology</em> 60 (9): 1079–99. <a href="https://doi.org/10.1080/00223131.2023.2172086">https://doi.org/10.1080/00223131.2023.2172086</a>.
 </div>
 </div></section></div></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1162,13 +1158,13 @@ Kennedy, R. P., and M. K. Ravindra. 1984. <span>“Seismic Fragilities for Nucle
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../seismic-pra/basics/aleatory-epistemic.html" class="pagination-link" aria-label="Aleatory and Epistemic Uncertainty">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aleatory and Epistemic Uncertainty</span>
+      <a href="../../seismic-pra/basics/fragility-curve.html" class="pagination-link" aria-label="Seismic Fragility Curve">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Seismic Fragility Curve</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../common-cause-failure/basics/play-ccf-models.html" class="pagination-link" aria-label="Play CCF Models">
-        <span class="nav-page-text">Play CCF Models</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../seismic-pra/my-research/failure-probability-density.html" class="pagination-link" aria-label="Probability Density of the Failure Probability">
+        <span class="nav-page-text">Probability Density of the Failure Probability</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1186,6 +1182,7 @@ Kennedy, R. P., and M. K. Ravindra. 1984. <span>“Seismic Fragilities for Nucle
 </div>
   </div>
 </footer>
+<script src="play-fragility-curves.js"></script>
 
 
 
