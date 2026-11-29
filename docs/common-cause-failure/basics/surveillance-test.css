@@ -1,0 +1,110 @@
+/* surveillance-test.css — the timelines on the "Surveillance Test" page.
+   Shared parts (player card, pickers, colours per number of components) are in
+   ccf-player.css. Positions along the time axis are set in % by
+   surveillance-test.js, so the timelines scale with the column and the text
+   keeps its size on a phone. --c is the colour of the chosen combination. */
+
+/* checkbox next to the combination picker */
+.st-extra {
+  display: flex; align-items: flex-start; gap: .5rem; max-width: 22rem; margin: 1.35rem 0 0;
+  font-size: .88rem; line-height: 1.4; color: var(--mre-ink-2); cursor: pointer;
+}
+.st-extra input { flex: none; margin: .2rem 0 0; accent-color: var(--mre-accent); }
+
+/* ---------- layout: a label column, then the time axis ---------- */
+.st-figure { --st-lab: 2.2rem; --st-lane: 1.9rem; --st-thumb: 18px; margin: .6rem 0 0; }
+.st-fallback { margin: 0; color: var(--mre-ink-2); }
+.st-slider-row, .st-lane, .st-axis-row { display: flex; align-items: center; }
+.st-lab { flex: none; width: var(--st-lab); font: 700 .9rem/1 var(--mre-font-body); color: var(--mre-ink); }
+.st-slider-lab { font: 500 var(--mre-fs-xs)/1 var(--mre-font-mono); letter-spacing: .08em; color: var(--mre-caution); }
+.st-track { position: relative; flex: 1 1 auto; min-width: 0; height: var(--st-lane); }
+
+/* slider: its thumb travels over the first interval of the axis, step centres (i + 0.5) T / 60 */
+.st-range {
+  display: block; height: 22px; margin: 0; padding: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  width: calc(50% * 59 / 60 + var(--st-thumb));
+  margin-left: calc(50% * .5 / 60 - var(--st-thumb) / 2);
+}
+.st-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--mre-rule-2); }
+.st-range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--mre-rule-2); }
+.st-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box; width: var(--st-thumb); height: var(--st-thumb); margin-top: -7px;
+  border-radius: 50%; background: var(--mre-surface); border: 2.5px solid var(--mre-caution);
+}
+.st-range::-moz-range-thumb {
+  box-sizing: border-box; width: var(--st-thumb); height: var(--st-thumb);
+  border-radius: 50%; background: var(--mre-surface); border: 2.5px solid var(--mre-caution);
+}
+.st-range:focus-visible { outline: 2px solid var(--mre-accent); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------- one timeline ---------- */
+.st-timeline { margin-top: 1rem; }
+.st-title {
+  margin: 0 0 .25rem var(--st-lab);
+  font: 500 var(--mre-fs-xs)/1.4 var(--mre-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mre-ink-3);
+}
+.st-plot { position: relative; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.st-lane .st-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--mre-rule-2); }
+
+/* latent CCF period and the moment of the CCF, across all three lanes */
+.st-overlay { position: absolute; top: 0; bottom: 1.5rem; left: var(--st-lab); right: 0; pointer-events: none; }
+.st-band {
+  position: absolute; top: 0; bottom: 0;
+  background: color-mix(in srgb, var(--c) 15%, transparent);
+  border-right: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent);
+}
+.st-occur { position: absolute; top: -.35rem; bottom: 0; width: 0; border-left: 2px solid var(--mre-caution); transform: translateX(-1px); }
+.st-occur::before {
+  content: ""; position: absolute; top: -4px; left: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--mre-caution);
+}
+
+/* marks on a lane */
+.st-test { position: absolute; top: 22%; height: 56%; width: 0; border-left: 2px solid var(--mre-ink-2); transform: translateX(-1px); }
+.st-bar { position: absolute; top: calc(50% - 4px); height: 8px; border-radius: 2px; background: var(--c); }
+.st-bar-late {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 60%, transparent) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.st-found {
+  position: absolute; top: 50%; width: 11px; height: 11px; z-index: 1;
+  background: var(--c); border: 1.5px solid var(--mre-ink); transform: translate(-50%, -50%) rotate(45deg);
+}
+.st-extra-test {
+  position: absolute; top: 50%; width: 10px; height: 10px; z-index: 1; border-radius: 50%;
+  background: var(--mre-surface); border: 2px solid var(--mre-ink-2); transform: translate(-50%, -50%);
+}
+
+/* time axis */
+.st-axis-row .st-track { height: 1.5rem; }
+.st-axis::before { content: ""; position: absolute; left: 0; right: 0; top: 0; border-top: 1px solid var(--mre-ink-3); }
+.st-tick { position: absolute; top: 0; height: 4px; border-left: 1px solid var(--mre-ink-3); }
+.st-tick.is-major { height: 7px; }
+.st-tick-label { position: absolute; top: 8px; transform: translateX(-50%); font: 500 .74rem/1 var(--mre-font-mono); color: var(--mre-ink-3); }
+
+.st-note { margin: .1rem 0 0 var(--st-lab); font-size: .9rem; line-height: 1.5; color: var(--mre-ink-2); }
+
+/* ---------- legend ---------- */
+.st-legend {
+  display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin: 1.1rem 0 .8rem; padding-top: .8rem;
+  border-top: 1px dashed var(--mre-rule); font-size: .84rem; line-height: 1.5; color: var(--mre-ink-2);
+}
+.st-legend-item { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap; }
+.st-key { position: relative; flex: none; display: inline-block; width: 1.6em; height: 1em; }
+.st-key-test::before { content: ""; position: absolute; left: 50%; top: 10%; height: 80%; border-left: 2px solid var(--mre-ink-2); }
+.st-key-occur::before { content: ""; position: absolute; left: 50%; top: 0; height: 100%; border-left: 2px solid var(--mre-caution); }
+.st-key-band { background: color-mix(in srgb, var(--c) 15%, transparent); border-right: 1.5px solid color-mix(in srgb, var(--c) 70%, transparent); }
+.st-key-bar::before { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 4px); height: 8px; border-radius: 2px; background: var(--c); }
+.st-key-late::before {
+  content: ""; position: absolute; left: 0; right: 0; top: calc(50% - 4px); height: 8px; border-radius: 2px;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 60%, transparent) 0 3px, transparent 3px 6px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.st-key-found::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+  background: var(--c); border: 1.5px solid var(--mre-ink); transform: translate(-50%, -50%) rotate(45deg);
+}
+.st-key-extra::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--mre-surface); border: 2px solid var(--mre-ink-2); transform: translate(-50%, -50%);
+}

@@ -108,14 +108,14 @@
     "href": "index.html",
     "title": "My Research Explained",
     "section": "",
-    "text": "Seismic PRA"
+    "text": "Seismic PRA\nCommon Cause Failure"
   },
   {
     "objectID": "index.html#topics",
     "href": "index.html#topics",
     "title": "My Research Explained",
     "section": "",
-    "text": "Seismic PRA"
+    "text": "Seismic PRA\nCommon Cause Failure"
   },
   {
     "objectID": "index.html#how-to-read-this-site",
@@ -123,6 +123,123 @@
     "title": "My Research Explained",
     "section": "How to read this site",
     "text": "How to read this site\nOpen a topic in the left panel to see its articles. On a phone, use the button at the top of the screen to open the panel."
+  },
+  {
+    "objectID": "common-cause-failure/basics/surveillance-test.html",
+    "href": "common-cause-failure/basics/surveillance-test.html",
+    "title": "Surveillance Test",
+    "section": "",
+    "text": "Standby components such as emergency pumps and diesel generators are idle most of the time, so a failure can sit unnoticed until the component is next demanded or tested. They are therefore tested at a fixed test interval \\(T\\). A failure that occurs between two tests stays latent until the next test finds it.\nA common cause failure (CCF) makes this worse. While it is latent, every component in the failed combination is unavailable at the same time. The time from the CCF until a test first finds it is the latent CCF period. This page follows a group of three components, A, B and C.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Surveillance Test"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/surveillance-test.html#failures-that-wait-to-be-found",
+    "href": "common-cause-failure/basics/surveillance-test.html#failures-that-wait-to-be-found",
+    "title": "Surveillance Test",
+    "section": "",
+    "text": "Standby components such as emergency pumps and diesel generators are idle most of the time, so a failure can sit unnoticed until the component is next demanded or tested. They are therefore tested at a fixed test interval \\(T\\). A failure that occurs between two tests stays latent until the next test finds it.\nA common cause failure (CCF) makes this worse. While it is latent, every component in the failed combination is unavailable at the same time. The time from the CCF until a test first finds it is the latent CCF period. This page follows a group of three components, A, B and C.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Surveillance Test"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/surveillance-test.html#two-ways-to-schedule-the-tests",
+    "href": "common-cause-failure/basics/surveillance-test.html#two-ways-to-schedule-the-tests",
+    "title": "Surveillance Test",
+    "section": "Two ways to schedule the tests",
+    "text": "Two ways to schedule the tests\n\nNon-staggered testing. A, B and C are tested together, at \\(0, T, 2T, \\dots\\)\nStaggered testing. The tests are spread evenly over the interval: A at \\(0, T, \\dots\\), B at \\(T/3, 4T/3, \\dots\\) and C at \\(2T/3, 5T/3, \\dots\\) (Mosleh et al. 1998).\n\nEach component is tested once every \\(T\\) in both schemes. What differs is how soon after a CCF one of the failed components comes up for a test.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Surveillance Test"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/surveillance-test.html#move-the-ccf",
+    "href": "common-cause-failure/basics/surveillance-test.html#move-the-ccf",
+    "title": "Surveillance Test",
+    "section": "Move the CCF",
+    "text": "Move the CCF\nPick the components that the CCF fails, then move the CCF with the slider or drag it along a timeline. The shaded band is the latent CCF period.\n\n\n  \n    Combination\n    \n      AB\n      AC\n      BC\n      ABC\n    \n  \n  Staggered: when a test finds a failure, test the other components at once\n\n\n  The interactive timelines need JavaScript. The text on this page describes what they show.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Surveillance Test"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/surveillance-test.html#what-changes",
+    "href": "common-cause-failure/basics/surveillance-test.html#what-changes",
+    "title": "Surveillance Test",
+    "section": "What changes",
+    "text": "What changes\n\nNon-staggered testing. The CCF stays hidden until the next test of the whole group. A CCF that occurs just after a test waits almost a full interval \\(T\\).\nStaggered testing. Some component in the combination comes up for a test sooner. For ABC one of the three is tested within \\(T/3\\) of any moment; for a pair, one of the two is tested within \\(2T/3\\). Averaged over when the CCF occurs, the latent CCF period is shorter than with non-staggered testing. For a particular moment it can be longer: move a BC failure to just before \\(T\\), where the non-staggered test comes first.\nAfter the first finding. If the other components are tested at once, the whole combination is found together. If not, they stay failed until their own scheduled tests, even though the CCF has already been seen in one of them.\n\nThe test scheme also changes how CCF parameters are estimated from event data; see the alpha-factor formulas in Play CCF Models.\n\n\n\n\n\n\nNoteAssumptions\n\n\n\n\nTests take no time and always find a failed component.\nThe CCF fails every component in the chosen combination at the same moment.\nA failure that is found is repaired at once.\nThe staggered tests are evenly spaced, \\(T/3\\) apart.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Surveillance Test"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/play-ccf-models.html",
+    "href": "common-cause-failure/basics/play-ccf-models.html",
+    "title": "Play CCF Models",
+    "section": "",
+    "text": "A common cause failure (CCF) is the failure of two or more components from one shared cause, such as a design error, a maintenance slip or a harsh environment. Components that could share such a cause are put in a common cause component group (CCCG) (Mosleh et al. 1998). This page uses a group of \\(m = 3\\) components, A, B and C.\nIn the Venn diagram of the next section, each circle is the event that one component fails, and the circles split into seven regions. Each region is one basic event: A, B or C failing alone, a CCF of one pair (AB, AC or BC), or a CCF of all three (ABC).\nLet \\(Q_{k|3}\\) be the probability of one specific combination of \\(k\\) components failing together from a common cause. The models assume symmetry: combinations of the same size have the same probability, so \\(Q_{AB} = Q_{AC} = Q_{BC} = Q_{2|3}\\).\nCircle A holds one region of size 1 (A), \\(\\binom{2}{1} = 2\\) regions of size 2 (AB and AC) and one region of size 3 (ABC). In general a component belongs to \\(\\binom{m-1}{k-1}\\) combinations of size \\(k\\). Adding up the regions in one circle gives the total failure probability of one component, \\(Q_T\\):\n\\[\nQ_T = \\sum_{k=1}^{3} \\binom{2}{k-1} Q_{k|3} = Q_{1|3} + 2\\,Q_{2|3} + Q_{3|3}\n\\]\nEach model below is a different way of dividing \\(Q_T\\) among these three terms.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Play CCF Models"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/play-ccf-models.html#three-components-seven-regions",
+    "href": "common-cause-failure/basics/play-ccf-models.html#three-components-seven-regions",
+    "title": "Play CCF Models",
+    "section": "",
+    "text": "A common cause failure (CCF) is the failure of two or more components from one shared cause, such as a design error, a maintenance slip or a harsh environment. Components that could share such a cause are put in a common cause component group (CCCG) (Mosleh et al. 1998). This page uses a group of \\(m = 3\\) components, A, B and C.\nIn the Venn diagram of the next section, each circle is the event that one component fails, and the circles split into seven regions. Each region is one basic event: A, B or C failing alone, a CCF of one pair (AB, AC or BC), or a CCF of all three (ABC).\nLet \\(Q_{k|3}\\) be the probability of one specific combination of \\(k\\) components failing together from a common cause. The models assume symmetry: combinations of the same size have the same probability, so \\(Q_{AB} = Q_{AC} = Q_{BC} = Q_{2|3}\\).\nCircle A holds one region of size 1 (A), \\(\\binom{2}{1} = 2\\) regions of size 2 (AB and AC) and one region of size 3 (ABC). In general a component belongs to \\(\\binom{m-1}{k-1}\\) combinations of size \\(k\\). Adding up the regions in one circle gives the total failure probability of one component, \\(Q_T\\):\n\\[\nQ_T = \\sum_{k=1}^{3} \\binom{2}{k-1} Q_{k|3} = Q_{1|3} + 2\\,Q_{2|3} + Q_{3|3}\n\\]\nEach model below is a different way of dividing \\(Q_T\\) among these three terms.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Play CCF Models"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/play-ccf-models.html#play-with-the-models",
+    "href": "common-cause-failure/basics/play-ccf-models.html#play-with-the-models",
+    "title": "Play CCF Models",
+    "section": "Play with the models",
+    "text": "Play with the models\nPick a model above the diagram; its formulas appear directly below it. Each region is labelled with its probability divided by \\(Q_T\\). Hover over a formula to highlight the regions it describes, or over a region to highlight its formula.\n\n\n  \n    Model\n    \n      Beta factor\n      Alpha factor\n      MGL\n      Gamma factor\n    \n  \n  \n    Combination\n    \n      A\n      B\n      C\n      AB\n      AC\n      BC\n      ABC\n    \n  \n\n\n  The interactive Venn diagram needs JavaScript. The formulas below give the same information.\n\n\nBeta factor\n\n\n\n\n\n\n\nRegions\nProbability of each region\n\n\n\n\n A, B, C\n\\(Q_{1\\vert 3} = (1-\\beta)\\,Q_T\\)\n\n\n AB, AC, BC\n\\(Q_{2\\vert 3} = 0\\)\n\n\n ABC\n\\(Q_{3\\vert 3} = \\beta\\,Q_T\\)\n\n\n\nThe beta factor \\(\\beta\\) is the fraction of a component’s failure probability that comes from common causes (Fleming 1975). There is only one CCF term, so every common cause fails all three components and the pair regions are empty. The regions of circle A add up to \\((1-\\beta) + 2 \\cdot 0 + \\beta = 1\\) times \\(Q_T\\).\n\n\nAlpha factor\n\n\n\n\n\n\n\nRegions\nProbability of each region\n\n\n\n\n A, B, C\n\\(Q_{1\\vert 3} = \\dfrac{\\alpha_1}{\\alpha_t}\\,Q_T\\)\n\n\n AB, AC, BC\n\\(Q_{2\\vert 3} = \\dfrac{\\alpha_2}{\\alpha_t}\\,Q_T\\)\n\n\n ABC\n\\(Q_{3\\vert 3} = \\dfrac{3\\alpha_3}{\\alpha_t}\\,Q_T\\)\n\n\n\nThe alpha factor \\(\\alpha_k\\) is the fraction of failure events in the group that fail exactly \\(k\\) components from a common cause, so \\(\\alpha_1 + \\alpha_2 + \\alpha_3 = 1\\) (Mosleh et al. 1988, 1998). With non-staggered testing,\n\\[\nQ_{k|3} = \\frac{k}{\\binom{2}{k-1}}\\,\\frac{\\alpha_k}{\\alpha_t}\\,Q_T,\\qquad \\alpha_t = \\alpha_1 + 2\\alpha_2 + 3\\alpha_3\n\\]\nAn event that fails \\(k\\) components counts \\(k\\) times among the component failures, which is why \\(\\alpha_t\\) weights each \\(\\alpha_k\\) by \\(k\\). The regions of circle A add up to \\((\\alpha_1 + 2\\alpha_2 + 3\\alpha_3)/\\alpha_t = 1\\) times \\(Q_T\\).\n\n\nMGL\n\n\n\n\n\n\n\nRegions\nProbability of each region\n\n\n\n\n A, B, C\n\\(Q_{1\\vert 3} = (1-\\beta)\\,Q_T\\)\n\n\n AB, AC, BC\n\\(Q_{2\\vert 3} = \\tfrac{1}{2}\\,\\beta(1-\\gamma)\\,Q_T\\)\n\n\n ABC\n\\(Q_{3\\vert 3} = \\beta\\gamma\\,Q_T\\)\n\n\n\nThe multiple Greek letter (MGL) model builds the terms from conditional probabilities, each one splitting the part chosen by the letter before it (Fleming and Kalinowski 1983). Seen from component A:\n\nCircle A: A fails · \\(Q_T\\) \\(1-\\beta\\) · alone \\(\\beta\\) · shared with at least one other \\(1-\\gamma\\) · one other \\(\\gamma\\) · both others A AB · ½ AC · ½ ABC\n\nGiven that A has failed, \\(\\beta\\) is the probability that the cause also fails at least one other component (the dashed part of circle A). Given that, \\(\\gamma\\) is the probability that it fails both of the others (the ABC part of the dashed region). Because \\(\\gamma\\) only splits the \\(\\beta\\) part, every CCF term carries \\(\\beta\\), and the ABC term carries \\(\\beta\\gamma\\). The remaining \\(\\beta(1-\\gamma)\\) is shared equally by AB and AC, hence the \\(\\tfrac{1}{2}\\).\nThe regions of circle A add up to \\((1-\\beta) + \\beta(1-\\gamma) + \\beta\\gamma = 1\\) times \\(Q_T\\). With \\(\\gamma = 1\\) the MGL model becomes the beta-factor model.\n\n\nGamma factor\n\n\n\n\n\n\n\nRegions\nProbability of each region\n\n\n\n\n A, B, C\n\\(Q_{1\\vert 3} = \\gamma_{1\\vert 3}\\,Q_T\\)\n\n\n AB, AC, BC\n\\(Q_{2\\vert 3} = \\gamma_{2\\vert 3}\\,Q_T\\)\n\n\n ABC\n\\(Q_{3\\vert 3} = \\gamma_{3\\vert 3}\\,Q_T\\)\n\n\n\n\nA · \\(Q_A = Q_{1|3} = \\gamma_{1|3}\\,Q_T\\)\nA fails alone. There are \\(\\binom{3}{1} = 3\\) combinations of one component (A, B and C), and each component belongs to \\(\\binom{2}{0} = 1\\) of them, so \\(\\gamma_{1|3}\\) enters \\(Q_T\\) once.\n\n\nB · \\(Q_B = Q_{1|3} = \\gamma_{1|3}\\,Q_T\\)\nB fails alone. There are \\(\\binom{3}{1} = 3\\) combinations of one component (A, B and C), and each component belongs to \\(\\binom{2}{0} = 1\\) of them, so \\(\\gamma_{1|3}\\) enters \\(Q_T\\) once.\n\n\nC · \\(Q_C = Q_{1|3} = \\gamma_{1|3}\\,Q_T\\)\nC fails alone. There are \\(\\binom{3}{1} = 3\\) combinations of one component (A, B and C), and each component belongs to \\(\\binom{2}{0} = 1\\) of them, so \\(\\gamma_{1|3}\\) enters \\(Q_T\\) once.\n\n\nAB · \\(Q_{AB} = Q_{2|3} = \\gamma_{2|3}\\,Q_T\\)\nA and B fail together from a common cause that spares C. There are \\(\\binom{3}{2} = 3\\) pairs (AB, AC and BC), and each component belongs to \\(\\binom{2}{1} = 2\\) of them: A to AB and AC, B to AB and BC, C to AC and BC. So \\(\\gamma_{2|3}\\) enters \\(Q_T\\) twice.\n\n\nAC · \\(Q_{AC} = Q_{2|3} = \\gamma_{2|3}\\,Q_T\\)\nA and C fail together from a common cause that spares B. There are \\(\\binom{3}{2} = 3\\) pairs (AB, AC and BC), and each component belongs to \\(\\binom{2}{1} = 2\\) of them: A to AB and AC, B to AB and BC, C to AC and BC. So \\(\\gamma_{2|3}\\) enters \\(Q_T\\) twice.\n\n\nBC · \\(Q_{BC} = Q_{2|3} = \\gamma_{2|3}\\,Q_T\\)\nB and C fail together from a common cause that spares A. There are \\(\\binom{3}{2} = 3\\) pairs (AB, AC and BC), and each component belongs to \\(\\binom{2}{1} = 2\\) of them: A to AB and AC, B to AB and BC, C to AC and BC. So \\(\\gamma_{2|3}\\) enters \\(Q_T\\) twice.\n\n\nABC · \\(Q_{ABC} = Q_{3|3} = \\gamma_{3|3}\\,Q_T\\)\nAll three fail together from one common cause. There is \\(\\binom{3}{3} = 1\\) such combination, and every component belongs to it (\\(\\binom{2}{2} = 1\\)), so \\(\\gamma_{3|3}\\) enters \\(Q_T\\) once.\n\nIn the gamma-factor model, a conversion factor \\(\\gamma_{k|3}\\) turns \\(Q_T\\) directly into the probability of one specific combination of \\(k\\) components (Soga et al., n.d.). The model is defined for non-staggered testing and symmetric combinations. Each factor belongs to one combination, so the number of combinations that contain a component sets its weight in \\(Q_T\\):\n\\[\n\\sum_{k=1}^{3} \\binom{2}{k-1}\\,\\gamma_{k|3} = \\gamma_{1|3} + 2\\,\\gamma_{2|3} + \\gamma_{3|3} = 1\n\\]\nThe factors are estimated from the impact vector \\(n_{k|3}\\), the number of events in which \\(k\\) of the three components failed:\n\\[\n\\gamma_{k|3} = \\frac{k\\,n_{k|3}}{\\binom{2}{k-1}\\sum_{i=1}^{3} i\\,n_{i|3}}\n\\]\nReplacing \\(n_{k|3}\\) by \\(\\alpha_k\\) gives the alpha-factor formula, so the two models give the same probabilities under non-staggered testing.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Play CCF Models"
+    ]
+  },
+  {
+    "objectID": "common-cause-failure/basics/play-ccf-models.html#what-changes-between-models",
+    "href": "common-cause-failure/basics/play-ccf-models.html#what-changes-between-models",
+    "title": "Play CCF Models",
+    "section": "What changes between models",
+    "text": "What changes between models\nAll four models fill the same seven regions, and in all four the regions of one circle add up to \\(Q_T\\). They differ in how they divide \\(Q_T\\) and in what their parameters mean.\n\nBeta factor puts every common cause into ABC. It cannot describe a cause that fails only two of the three components.\nAlpha factor and MGL split the common causes between the pairs and ABC. Alpha factors are fractions of events, and MGL parameters are conditional probabilities given that a component has failed, each one conditional on the one before. NUREG/CR-5485 prefers the alpha factor because its parameters come straight from event counts (Mosleh et al. 1998).\nGamma factor gives the factor for one specific combination, so each region of the diagram carries its own factor and the combination counts \\(\\binom{2}{k-1}\\) appear only in the constraint. Its probabilities equal those of the alpha factor with non-staggered testing.\n\n\n\n\n\n\n\nImportantTwo different γ\n\n\n\nThe \\(\\gamma\\) of the MGL model is a conditional probability. The gamma factors \\(\\gamma_{k|3}\\) of the gamma-factor model are a separate set of parameters, one for each size of combination. They share only the letter.\n\n\n\n\n\n\n\n\nNoteAssumptions\n\n\n\n\nSymmetry. Combinations of the same size have the same probability.\nRare events. Each region is read as one basic event, and \\(Q_T\\) is the sum of the regions in one circle. Overlaps of basic events, such as A and B failing independently at the same time, are products of small probabilities and are left out.\nNon-staggered testing for the alpha-factor and gamma-factor formulas. With staggered testing the alpha-factor formula becomes \\(Q_{k|3} = \\alpha_k\\,Q_T / \\binom{2}{k-1}\\). Surveillance Test shows how the two test schemes differ.",
+    "crumbs": [
+      "Home",
+      "Common Cause Failure",
+      "Basics",
+      "Play CCF Models"
+    ]
   },
   {
     "objectID": "about.html",

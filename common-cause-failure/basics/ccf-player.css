@@ -1,0 +1,45 @@
+/* ccf-player.css — parts shared by the interactive pages in Common Cause Failure
+   (Play CCF Models, Surveillance Test): colours per number of failed components,
+   the player card, and the pill-shaped pickers above a diagram.
+   Colours come from the theme tokens in _extensions/mre/mre.css.
+   .ccf-js is set on <html> by the page's script; without it the controls stay hidden. */
+
+/* one hue per number of failed components */
+.ccf-k1 { --c: var(--mre-accent); }
+.ccf-k2 { --c: var(--mre-warning); }
+.ccf-k3 { --c: var(--mre-important); }
+
+/* ---------- player: controls, diagram and text in one card ---------- */
+main .ccf-player {
+  max-width: var(--mre-figure); margin: 1.6rem auto 2rem; padding: 1rem 1.1rem .3rem;
+  background: var(--mre-surface); border: 1px solid var(--mre-rule); border-radius: var(--mre-radius);
+}
+
+/* pickers above the diagram */
+.ccf-controls { display: none; }
+.ccf-js .ccf-controls { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; margin: 0 0 .6rem; }
+.ccf-picker { min-width: 0; margin: 0; padding: 0; border: 0; }
+.ccf-picker legend, .ccf-control-label {
+  float: none; width: auto; margin: 0 0 .4rem; padding: 0;
+  font: 500 var(--mre-fs-xs)/1.4 var(--mre-font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--mre-ink-3);
+}
+.ccf-picker-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+.ccf-picker label { position: relative; display: inline-flex; margin: 0; }
+.ccf-models label { --c: var(--mre-accent); }
+.ccf-picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ccf-picker label span {
+  min-width: 2.6rem; padding: .34rem .75rem; text-align: center; white-space: nowrap;
+  font: 500 .86rem/1.2 var(--mre-font-body); color: var(--mre-ink-2);
+  background: var(--mre-surface); border: 1px solid var(--mre-rule-2); border-radius: 999px;
+}
+.ccf-combos label span { font-family: var(--mre-font-mono); }
+.ccf-picker label:hover span { border-color: var(--c); color: var(--mre-ink); }
+.ccf-picker input:checked + span { color: var(--mre-ink); font-weight: 600; border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--mre-surface)); }
+.ccf-picker input:focus-visible + span { outline: 2px solid var(--mre-accent); outline-offset: 2px; }
+
+/* colour key */
+.ccf-swatch {
+  display: inline-block; flex: none; width: .85em; height: .85em; margin-right: .5em; vertical-align: -.08em;
+  border: 1.5px solid var(--c); border-radius: 3px; background: color-mix(in srgb, var(--c) 30%, transparent);
+}
+.ccf-swatch.is-zero { background: none; border-style: dashed; }

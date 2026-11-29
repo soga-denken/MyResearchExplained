@@ -37,6 +37,12 @@ website:
           - section: "My research"
             contents:
               - seismic-pra/my-research/single-fragility.qmd
+      - section: "Common Cause Failure"
+        contents:
+          - section: "Basics"
+            contents:
+              - common-cause-failure/basics/play-ccf-models.qmd
+              - common-cause-failure/basics/surveillance-test.qmd
   page-footer:
     left: "My Research Explained"
     right: "Built with [Quarto](https://quarto.org)"
@@ -48,6 +54,8 @@ mre:
   topics:
     "Seismic PRA":
       note: "How shaking frequency and component fragility combine into an annual failure frequency."
+    "Common Cause Failure":
+      note: "How one shared cause fails redundant components together, and how parametric models divide a component's failure probability."
 
 format:
   mre-html: default         # theme: _extensions/mre

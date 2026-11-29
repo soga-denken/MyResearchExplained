@@ -22,4 +22,4 @@ contributes:
       respect-user-color-scheme: false   # always open on the white theme; the navbar toggle still offers dark
       grid:
         sidebar-width: 290px
-        body-width: 752px       # floating column = this - 3em = 704px, matching --mre-wide (44rem) in mre.css
+        body-width: 1100px      # upper limit: the body column grows with the window up to this - 3em; keep --mre-page in mre.css in step

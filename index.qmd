@@ -6,6 +6,7 @@ subtitle: "An introduction to the results of my research to date. The aim is to 
 ## Topics
 
 - [Seismic PRA](seismic-pra/basics/hazard-fragility.qmd)
+- [Common Cause Failure](common-cause-failure/basics/play-ccf-models.qmd)
 
 ## How to read this site
 

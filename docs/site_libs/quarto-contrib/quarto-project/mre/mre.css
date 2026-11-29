@@ -44,9 +44,10 @@
   --mre-fs-h1: clamp(2rem, 1.45rem + 1.7vw, 2.75rem);
 
   /* layout */
-  --mre-measure: 40rem;
-  --mre-wide: 44rem;
-  --mre-page: 1292px; /* sidebar 290 + body 752 + TOC 250: the centred block, shared by navbar and footer */
+  --mre-measure: 100%;   /* running text: the whole body column, like --mre-wide */
+  --mre-wide: 100%;      /* tables, code: the whole body column, which grows with the window up to body-width */
+  --mre-figure: 44rem;   /* figures stay this wide at most and sit in the middle of the column */
+  --mre-page: 1640px;    /* sidebar 290 + body 1100 + TOC 250: the centred block, shared by navbar and footer */
   --mre-radius: 6px;
 }
 body.quarto-dark {
@@ -307,6 +308,7 @@ main .callout .callout-body-container > :last-child { margin-bottom: 0; }
 
 /* ---------- figures & tables ---------- */
 main .quarto-float { max-width: var(--mre-wide); margin: 2rem 0; }
+main .quarto-float[id^="fig-"] { max-width: var(--mre-figure); margin-inline: auto; }
 main .quarto-float figure { margin: 0; padding: 1rem 1.05rem .95rem; background: var(--mre-surface); border: 1px solid var(--mre-rule); border-radius: var(--mre-radius); }
 main .quarto-float figcaption, main .quarto-float-caption {
   font-size: .9rem; line-height: 1.6; color: var(--mre-ink-2); text-align: left !important;

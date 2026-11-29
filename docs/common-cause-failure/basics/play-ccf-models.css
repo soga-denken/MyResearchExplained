@@ -1,0 +1,97 @@
+/* play-ccf-models.css — styles used only on the "Play CCF Models" page.
+   Shared parts (colours per number of components, the player card, the
+   pickers, the colour key) are in ccf-player.css, loaded before this file.
+   .ccf-js is set on <html> by play-ccf-models.js; without it the controls
+   stay hidden and all four formula panels are shown one after another. */
+
+/* the combination picker is shown only for the gamma factor */
+.ccf-combos { display: none; }
+.ccf-player[data-method="gamma"] .ccf-combos { display: block; }
+
+/* ---------- Venn diagram ---------- */
+.ccf-venn svg { display: block; width: 100%; max-width: 28rem; height: auto; margin: 0 auto; }
+.ccf-venn-fallback { margin: 0; color: var(--mre-ink-2); }
+.ccf-region { fill: color-mix(in srgb, var(--c) 24%, transparent); transition: fill .15s ease; }
+.ccf-region.is-dim { fill: color-mix(in srgb, var(--c) 7%, transparent); }
+.ccf-region.is-hl { fill: color-mix(in srgb, var(--c) 48%, transparent); }
+.ccf-region.is-selected { fill: color-mix(in srgb, var(--c) 52%, transparent); }
+.ccf-region.is-zero { fill: transparent; }
+.ccf-venn[data-method="gamma"] .ccf-region { cursor: pointer; }
+.ccf-outline { fill: none; stroke: var(--mre-ink-2); stroke-width: 1.4; }
+.ccf-venn[data-method="mgl"] .ccf-outline { stroke-opacity: .4; }
+.ccf-focus { fill: none; stroke: var(--mre-ink); stroke-width: 2.6; stroke-linejoin: round; pointer-events: none; }
+.ccf-label, .ccf-sub { text-anchor: middle; pointer-events: none; font-family: var(--mre-font-body); }
+.ccf-label { font-size: 15px; font-weight: 700; fill: var(--mre-ink); }
+.ccf-sub { font-size: 12.5px; fill: var(--mre-ink-2); }
+.ccf-sub-idx { font-size: 9px; }
+.ccf-label.is-zero { fill: var(--mre-ink-3); }
+
+/* MGL: circle A ⊃ shared part (β, dashed) ⊃ ABC (γ, solid) */
+.ccf-mgl { display: none; }
+.ccf-venn[data-method="mgl"] .ccf-mgl { display: inline; }
+.ccf-mgl circle, .ccf-mgl path { fill: none; stroke: var(--mre-ink); stroke-linejoin: round; pointer-events: none; }
+.ccf-mgl-root { stroke-width: 2.4; }
+.ccf-mgl-beta { stroke-width: 2.2; stroke-dasharray: 6 4; }
+.ccf-mgl-gamma { stroke-width: 2.6; }
+
+/* legend under the diagram */
+.ccf-legend {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.1rem;
+  margin: .6rem 0 0; font-size: .84rem; line-height: 1.5; color: var(--mre-ink-2);
+}
+.ccf-legend-item { display: inline-flex; align-items: center; white-space: nowrap; }
+.ccf-legend-mgl { display: none; }
+.ccf-venn[data-method="mgl"] .ccf-legend-mgl { display: inline-flex; }
+.ccf-line { display: inline-block; width: 1.7em; margin-right: .45em; border-top: 2px dashed var(--mre-ink); }
+.ccf-line-gamma { border-top: 2.5px solid var(--mre-ink); }
+
+/* ---------- formula panels under the diagram ---------- */
+.ccf-method { margin-top: 1rem; padding-top: 1rem; border-top: 1px dashed var(--mre-rule); }
+.ccf-js .ccf-method:not(.is-active) { display: none; }
+.ccf-js .ccf-method h3 { display: none; }
+.ccf-method table { margin-bottom: 1.1rem; }
+
+/* formula rows: highlight linked to the diagram */
+main.content tr.ccf-row td { transition: background-color .15s ease; }
+main.content tr.ccf-row.is-hl td { background: color-mix(in srgb, var(--c) 14%, transparent); }
+main.content tr.ccf-row:focus-visible { outline: 2px solid var(--mre-accent); outline-offset: -2px; }
+
+/* MGL: how each letter splits the part chosen by the one before (seen from A) */
+.ccf-tree { max-width: var(--mre-measure); margin: 0 0 1.2rem; }
+main.content .ccf-tree > p {
+  display: grid; grid-template-columns: 34fr 17fr 17fr 32fr; gap: 4px;
+  max-width: none; margin: 0;
+}
+.ccf-seg {
+  display: flex; align-items: center; justify-content: center; min-height: 2.3rem; padding: .3rem .45rem;
+  text-align: center; font-size: .86rem; line-height: 1.3; color: var(--mre-ink);
+  background: var(--mre-paper-2); border: 1.5px solid var(--mre-rule-2); border-radius: 5px;
+  transition: background-color .15s ease;
+}
+.ccf-seg.is-hl { background: var(--mre-accent-weak); }
+.ccf-seg:focus-visible { outline: 2px solid var(--mre-accent); outline-offset: 1px; }
+.ccf-seg-root { grid-column: 1 / 5; grid-row: 1; border: 2.4px solid var(--mre-ink); }
+.ccf-seg-alone { grid-column: 1; grid-row: 2; }
+.ccf-seg-beta { grid-column: 2 / 5; grid-row: 2; border: 2.2px dashed var(--mre-ink); }
+.ccf-seg-one { grid-column: 2 / 4; grid-row: 3; }
+.ccf-seg-gamma { grid-column: 4; grid-row: 3; border: 2.6px solid var(--mre-ink); }
+.ccf-leaf { font-weight: 700; border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, var(--mre-surface)); }
+.ccf-leaf.is-hl { background: color-mix(in srgb, var(--c) 48%, var(--mre-surface)); }
+.ccf-leaf-a { grid-column: 1; grid-row: 3 / 5; }
+.ccf-leaf-ab { grid-column: 2; grid-row: 4; }
+.ccf-leaf-ac { grid-column: 3; grid-row: 4; }
+.ccf-leaf-abc { grid-column: 4; grid-row: 4; }
+
+/* gamma factor: the picked combination */
+.ccf-combo-detail {
+  max-width: var(--mre-measure); margin: 0 0 1.2rem; padding: .75rem 1rem;
+  background: color-mix(in srgb, var(--c) 6%, var(--mre-surface));
+  border-left: 3px solid var(--c); border-radius: 0 var(--mre-radius) var(--mre-radius) 0;
+}
+.ccf-combo-detail > :last-child { margin-bottom: 0; }
+.ccf-combo-detail > p:first-child { margin-bottom: .45rem; }
+.ccf-js .ccf-combo-detail:not(.is-active) { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ccf-region, .ccf-seg, main.content tr.ccf-row td { transition: none; }
+}

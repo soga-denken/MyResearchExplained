@@ -12,6 +12,8 @@ my-research-explained/
 ├── seismic-pra/
 │   ├── basics/              Seismic PRA › Basics の記事
 │   └── my-research/         Seismic PRA › My research の記事
+├── common-cause-failure/
+│   └── basics/              Common Cause Failure › Basics の記事（ページ専用の .js と .css もここに置く）
 ├── references.bib           参考文献（[@kennedy1984] のように引用）
 ├── requirements.txt         図を作る Python コード用のパッケージ
 ├── robots.txt               検索エンジンと AI クローラーにサイト全体を許可（docs/ にコピーされる）
